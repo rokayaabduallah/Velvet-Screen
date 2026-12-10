@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Velvet Screen — a dark, cinematic cinema ticket reservation experience. Browse the programme, choose your seats, and carry your digital pass.">
+  <meta name="theme-color" content="#110F10">
+  <title>Velvet Screen — Cinema, in vivid dark.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/fonts/symbols.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell" id="app">
+
+    <!-- ============ MAIN SITE HEADER (Schedule / My Tickets) ============ -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#/schedule" class="brand" aria-label="Velvet Screen home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Velvet Screen</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary">
+          <a href="#/schedule" class="nav-link nav-schedule" data-nav="schedule">Schedule</a>
+          <a href="#/tickets" class="nav-link" data-nav="tickets">My Tickets</a>
+          <a href="#/checkout" class="nav-link" data-nav="register">Register / Sign In</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="search-box" id="header-search-wrap">
+            <span class="icon" aria-hidden="true">search</span>
+            <input id="film-search" type="search" placeholder="Search films or directors" aria-label="Search films or directors" autocomplete="off">
+          </div>
+          <a href="#/checkout" class="btn btn-primary btn-sm" id="header-signin">Sign In</a>
+          <a href="#/schedule" class="btn btn-primary btn-sm" id="header-book" hidden>Book Film</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ TASK-FLOW HEADER (Seats / Checkout / Pass) ============ -->
+    <header class="site-header task-header" id="task-header" hidden>
+      <div class="container header-inner">
+        <a href="#/schedule" class="task-back" id="task-back">
+          <span class="icon" aria-hidden="true">arrow_back</span>
+          <span id="task-back-label">Back to Schedule</span>
+        </a>
+
+        <ol class="steps" id="task-steps" aria-label="Booking steps">
+          <li class="step" data-step="1">1. Showtime</li>
+          <li class="sep" aria-hidden="true">/</li>
+          <li class="step" data-step="2">2. Seat Selection</li>
+          <li class="sep" aria-hidden="true">/</li>
+          <li class="step" data-step="3">3. Payment &amp; Register</li>
+        </ol>
+
+        <span class="task-progress" id="task-progress">STEP 1 OF 3</span>
+        <span class="task-center" id="task-center" hidden>DIGITAL ADMISSION PASS</span>
+
+        <a href="#/schedule" class="brand" aria-label="Velvet Screen home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Velvet Screen</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <!-- ============================================================
+           VIEW 1 — MOVIE SCHEDULE
+           ============================================================ -->
+      <section class="view" data-view="schedule" id="view-schedule">
+
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-bg" aria-hidden="true"></div>
+          <div class="hero-grain" aria-hidden="true"></div>
+          <div class="container hero-inner">
+            <div class="hero-copy">
+              <div class="hero-badges">
+                <span class="badge badge-accent">PREMIERE TONIGHT • IMAX</span>
+                <span class="badge badge-gold">★ 9.1 • HALL 2</span>
+              </div>
+              <h1 class="display-lg" id="hero-title">Cinema, in vivid dark.</h1>
+              <p class="hero-text">
+                Swipe tonight's 10 premieres and 35mm classics. Tap any poster to explore the story,
+                pick your showtime, and lock your seats.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary btn-lg" id="hero-explore">
+                  Explore Dune: Echoes
+                  <span class="icon" aria-hidden="true">arrow_forward</span>
+                </button>
+                <a href="#/seats" class="btn btn-outline btn-lg" id="hero-quick-seats">Quick Seat Map</a>
+              </div>
+            </div>
+
+            <aside class="hero-card" aria-label="Next showtime">
+              <img class="hero-card-poster" src="assets/images/poster-dune-echoes.jpeg" alt="Dune: Echoes poster">
+              <div class="hero-card-body">
+                <span class="eyebrow text-accent">NEXT SHOWTIME</span>
+                <p class="hero-card-title">Dune: Echoes</p>
+                <p class="hero-card-meta">19:30 • IMAX • 210 EGP</p>
+                <button type="button" class="link-inline" id="hero-card-open">View details &amp; times →</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Dates + formats -->
+        <div class="filter-bar">
+          <div class="container filter-inner">
+            <div class="tab-row no-scrollbar" role="tablist" aria-label="Screening dates">
+              <button type="button" class="pill date-tab is-active" data-date="0" role="tab" aria-selected="true">THU DEC 10</button>
+              <button type="button" class="pill date-tab" data-date="1" role="tab" aria-selected="false">FRI DEC 11</button>
+              <button type="button" class="pill date-tab" data-date="2" role="tab" aria-selected="false">SAT DEC 12</button>
+              <button type="button" class="pill date-tab" data-date="3" role="tab" aria-selected="false">SUN DEC 13</button>
+            </div>
+
+            <div class="tab-row format-row no-scrollbar" aria-label="Format filter">
+              <button type="button" class="pill pill-format fmt-pill is-active" data-format="ALL">All Films (10)</button>
+              <button type="button" class="pill pill-format fmt-pill" data-format="IMAX">IMAX Laser</button>
+              <button type="button" class="pill pill-format fmt-pill" data-format="35MM">35mm Archival</button>
+              <button type="button" class="pill pill-format fmt-pill" data-format="STD">Standard</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousels -->
+        <div class="schedule-main">
+          <div class="container schedule-content">
+            <section class="carousel-section" aria-labelledby="now-title">
+              <div class="section-head">
+                <div class="section-title-row">
+                  <h2 class="headline-lg" id="now-title">Now Playing Tonight</h2>
+                  <span class="eyebrow section-tag">SWIPE TO EXPLORE</span>
+                </div>
+                <div class="section-arrows">
+                  <button type="button" class="btn-icon carousel-btn" data-scroll-target="carousel-now" data-dir="-1" aria-label="Scroll left">
+                    <span class="icon" aria-hidden="true">chevron_left</span>
+                  </button>
+                  <button type="button" class="btn-icon carousel-btn" data-scroll-target="carousel-now" data-dir="1" aria-label="Scroll right">
+                    <span class="icon" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+              <div class="carousel no-scrollbar" id="carousel-now" aria-label="Now playing films"></div>
+            </section>
+
+            <section class="carousel-section" aria-labelledby="cult-title">
+              <div class="section-head">
+                <div class="section-title-row">
+                  <h2 class="headline-lg" id="cult-title">Midnight &amp; Cult Premieres</h2>
+                  <span class="eyebrow section-tag cult">CURATED SERIES</span>
+                </div>
+                <div class="section-arrows">
+                  <button type="button" class="btn-icon carousel-btn" data-scroll-target="carousel-cult" data-dir="-1" aria-label="Scroll left">
+                    <span class="icon" aria-hidden="true">chevron_left</span>
+                  </button>
+                  <button type="button" class="btn-icon carousel-btn" data-scroll-target="carousel-cult" data-dir="1" aria-label="Scroll right">
+                    <span class="icon" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+              <div class="carousel no-scrollbar" id="carousel-cult" aria-label="Midnight and cult films"></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="container footer-inner">
+            <div>
+              <p class="footer-brand">Velvet Screen Cinema</p>
+              <p class="footer-copy">418 Mercer St • Doors open 20 min before showtime • Free cancellation up to 2h prior.</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+              <a href="#/schedule">Schedule</a>
+              <a href="#/tickets">My Tickets</a>
+              <a href="#/checkout">Register</a>
+            </nav>
+          </div>
+        </footer>
+
+        <!-- Mobile reserve bar -->
+        <div class="mobile-bar">
+          <div class="mobile-bar-info">
+            <p class="mobile-bar-title" id="mobile-film-title">Dune: Echoes</p>
+            <p class="mobile-bar-meta" id="mobile-film-meta">THU DEC 10 • 19:30</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="mobile-schedule-cta">
+            Select Seats
+            <span class="icon" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VIEW 2 — SEAT SELECTION
+           ============================================================ -->
+      <section class="view" data-view="seats" id="view-seats" hidden>
+        <div class="screening-bar">
+          <div class="container screening-inner">
+            <div class="screening-title">
+              <h1 class="display-md" id="seat-film-title">Dune: Echoes</h1>
+              <span class="screening-meta" id="seat-film-meta">THU DEC 10 • 19:30 • HALL 2</span>
+            </div>
+            <div class="tier-toggle" role="group" aria-label="Hall experience">
+              <button type="button" class="tier-btn" data-tier="std" id="tier-std">Standard Hall (180 EGP)</button>
+              <button type="button" class="tier-btn is-active" data-tier="vip" id="tier-vip">VIP Lounge • 24 Seats (350 EGP)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-page">
+          <div class="container booking-layout">
+            <section class="seat-panel" aria-label="Auditorium seat map">
+              <div class="screen">
+                <svg viewBox="0 0 600 28" aria-hidden="true">
+                  <path d="M 24 22 Q 300 2 576 22" fill="none" stroke="#FFB3B1" stroke-width="3.5" stroke-linecap="round"></path>
+                  <path d="M 48 26 Q 300 8 552 26" fill="none" stroke="#B91C2E" stroke-width="2" stroke-linecap="round" opacity="0.75"></path>
+                </svg>
+                <span class="hall-label" id="hall-label">VIP BOUTIQUE HALL — 24 LUXURY RECLINERS</span>
+              </div>
+
+              <div class="seat-grid-wrap">
+                <div id="seat-grid" class="seat-grid" role="group" aria-label="Choose your seats"></div>
+              </div>
+
+              <div class="seat-legend">
+                <span class="legend-item">
+                  <svg viewBox="0 0 28 26" aria-hidden="true">
+                    <rect x="4" y="2" width="20" height="16" rx="5" fill="#2C292A" stroke="#AA8987" stroke-width="1.5"></rect>
+                    <rect x="1" y="9" width="4" height="11" rx="2" fill="#211F20" stroke="#AA8987" stroke-width="1.2"></rect>
+                    <rect x="23" y="9" width="4" height="11" rx="2" fill="#211F20" stroke="#AA8987" stroke-width="1.2"></rect>
+                    <rect x="5" y="18" width="18" height="5" rx="2" fill="#211F20" stroke="#AA8987" stroke-width="1.2"></rect>
+                  </svg>
+                  <span id="legend-available">Available (350 EGP)</span>
+                </span>
+                <span class="legend-item">
+                  <svg viewBox="0 0 28 26" aria-hidden="true">
+                    <rect x="4" y="2" width="20" height="16" rx="5" fill="#B91C2E" stroke="#FFB3B1" stroke-width="1.5"></rect>
+                    <rect x="1" y="9" width="4" height="11" rx="2" fill="#93001C" stroke="#FFB3B1" stroke-width="1.2"></rect>
+                    <rect x="23" y="9" width="4" height="11" rx="2" fill="#93001C" stroke="#FFB3B1" stroke-width="1.2"></rect>
+                    <rect x="5" y="18" width="18" height="5" rx="2" fill="#93001C" stroke="#FFB3B1" stroke-width="1.2"></rect>
+                  </svg>
+                  Selected
+                </span>
+                <span class="legend-item">
+                  <svg viewBox="0 0 28 26" aria-hidden="true">
+                    <rect x="4" y="2" width="20" height="16" rx="5" fill="#1D1B1C" stroke="#3D3335" stroke-width="1.5"></rect>
+                    <rect x="1" y="9" width="4" height="11" rx="2" fill="#151314" stroke="#3D3335" stroke-width="1.2"></rect>
+                    <rect x="23" y="9" width="4" height="11" rx="2" fill="#151314" stroke="#3D3335" stroke-width="1.2"></rect>
+                    <rect x="5" y="18" width="18" height="5" rx="2" fill="#151314" stroke="#3D3335" stroke-width="1.2"></rect>
+                  </svg>
+                  Occupied
+                </span>
+              </div>
+            </section>
+
+            <aside class="sticky-rail">
+              <div class="summary-card">
+                <h2 class="summary-head">Your Seats</h2>
+                <div class="selected-seats" id="selected-seats"></div>
+
+                <div class="totals">
+                  <div class="total-row">
+                    <span id="ticket-count-label">2 × VIP (350 EGP)</span>
+                    <span class="money mono" id="subtotal-amount">700 EGP</span>
+                  </div>
+                  <div class="total-row">
+                    <span>Booking fee</span>
+                    <span class="money mono" id="fee-amount">25 EGP</span>
+                  </div>
+                  <div class="total-row grand">
+                    <span>Total</span>
+                    <span class="money mono" id="total-amount">725 EGP</span>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-block" id="seats-continue">
+                  Continue to Payment
+                  <span class="icon" aria-hidden="true">arrow_forward</span>
+                </button>
+                <p class="summary-note">Instant e-ticket and QR pass issued after payment. Free cancellation up to 2 hours before showtime.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="mobile-bar">
+          <div class="mobile-bar-info">
+            <p class="mobile-bar-title" id="mobile-seats-title">Seats: B3, B4</p>
+            <p class="mobile-bar-meta" id="mobile-seats-total">Total: 725 EGP (incl. fee)</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="seats-continue-mobile">
+            Checkout
+            <span class="icon" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VIEW 3 — CHECKOUT / REGISTRATION
+           ============================================================ -->
+      <section class="view" data-view="checkout" id="view-checkout" hidden>
+        <div class="booking-page">
+          <div class="container booking-layout">
+            <section class="checkout-stack">
+
+              <!-- Step 1 -->
+              <div class="form-card">
+                <div class="form-card-head">
+                  <h1 class="display-md">1. Account Registration</h1>
+                  <div class="segmented" role="tablist" aria-label="Account mode">
+                    <button type="button" class="segment is-active" id="tab-register" data-mode="register" role="tab" aria-selected="true">Create Account</button>
+                    <button type="button" class="segment" id="tab-guest" data-mode="guest" role="tab" aria-selected="false">Guest Checkout</button>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <label class="field">
+                    <span class="field-label">Full name</span>
+                    <input class="input" id="checkout-name" type="text" value="Elena Vance" autocomplete="name" placeholder="Your name">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Email address</span>
+                    <input class="input" id="checkout-email" type="email" value="elena.vance@cinema.org" autocomplete="email" placeholder="you@example.com">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Mobile phone (for Ticket Lookup)</span>
+                    <input class="input" id="checkout-phone" type="tel" value="+20 100 234 8910" autocomplete="tel" placeholder="+20 100 000 0000">
+                  </label>
+                  <label class="field" id="password-field-wrap">
+                    <span class="field-label">Create password</span>
+                    <input class="input" id="checkout-password" type="password" value="velvet-screen" autocomplete="new-password" placeholder="At least 8 characters">
+                  </label>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="form-card">
+                <h2 class="display-md">2. Discounts &amp; 3D Glasses</h2>
+
+                <div>
+                  <span class="section-label">TICKET DISCOUNT TIER (ID VERIFIED AT GATE)</span>
+                  <div class="discount-grid" role="radiogroup" aria-label="Ticket discount" style="margin-top: 10px;">
+                    <button type="button" class="option-card" data-discount="0" data-label="Standard (0%)" role="radio" aria-checked="false">
+                      <span class="option-title">Standard Adult</span>
+                      <span class="option-sub">Full fare • 0% off</span>
+                    </button>
+                    <button type="button" class="option-card is-active" data-discount="0.2" data-label="Student (-20%)" role="radio" aria-checked="true">
+                      <span class="option-title">Student Discount</span>
+                      <span class="option-sub">20% OFF • University ID</span>
+                    </button>
+                    <button type="button" class="option-card" data-discount="0.3" data-label="Child (-30%)" role="radio" aria-checked="false">
+                      <span class="option-title">Kids (Under 12)</span>
+                      <span class="option-sub">30% OFF • Family rate</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="addon-row">
+                  <div class="addon-info">
+                    <span class="addon-icon"><span class="icon" aria-hidden="true">eyeglasses</span></span>
+                    <div>
+                      <p class="addon-title">Include RealD 3D Glasses (<span id="glasses-pairs-label">2</span> Pairs)</p>
+                      <p class="addon-copy">Required for IMAX 3D screenings • 35 EGP per pair</p>
+                    </div>
+                  </div>
+                  <label class="switch">
+                    <input id="glasses-toggle" type="checkbox" checked>
+                    <span id="glasses-price-label">+70 EGP</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="form-card">
+                <h2 class="display-md">3. Payment Method</h2>
+
+                <div class="payment-grid" role="radiogroup" aria-label="Payment method">
+                  <button type="button" class="pay-option is-active" data-payment="card" role="radio" aria-checked="true">
+                    <div class="pay-top">
+                      <span class="icon" aria-hidden="true">credit_card</span>
+                      <span class="pay-selected">Selected</span>
+                    </div>
+                    <span class="pay-title">Credit / Debit Card</span>
+                    <span class="pay-copy">Visa, Mastercard, Meeza</span>
+                  </button>
+
+                  <button type="button" class="pay-option" data-payment="wallet" role="radio" aria-checked="false">
+                    <div class="pay-top">
+                      <span class="icon" aria-hidden="true">account_balance_wallet</span>
+                      <span class="pay-selected">Selected</span>
+                    </div>
+                    <span class="pay-title">Mobile Wallet</span>
+                    <span class="pay-copy">InstaPay / Vodafone Cash</span>
+                  </button>
+
+                  <button type="button" class="pay-option" data-payment="boxoffice" role="radio" aria-checked="false">
+                    <div class="pay-top">
+                      <span class="icon" aria-hidden="true">storefront</span>
+                      <span class="pay-selected">Selected</span>
+                    </div>
+                    <span class="pay-title">Pay at Box Office</span>
+                    <span class="pay-copy">Hold seats up to 15 min prior</span>
+                  </button>
+                </div>
+
+                <div class="card-inputs" id="card-inputs">
+                  <label class="field field-wide">
+                    <span class="field-label">Card number</span>
+                    <input class="input mono" id="checkout-card" type="text" inputmode="numeric" value="4532 8841 2207 8841" autocomplete="cc-number">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Expiry</span>
+                    <input class="input mono" id="checkout-expiry" type="text" inputmode="numeric" value="09/28" autocomplete="cc-exp">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">CVC</span>
+                    <input class="input mono" id="checkout-cvc" type="text" inputmode="numeric" value="412" autocomplete="cc-csc">
+                  </label>
+                </div>
+
+                <p class="hint">Demo checkout — no real payment is processed. Your booking and digital pass are stored locally in this browser.</p>
+              </div>
+
+            </section>
+
+            <aside class="sticky-rail">
+              <div class="summary-card">
+                <span class="eyebrow text-accent">RESERVATION SUMMARY</span>
+
+                <div class="summary-poster">
+                  <img id="checkout-poster" src="assets/images/poster-dune-echoes.jpeg" alt="Dune: Echoes poster">
+                  <div>
+                    <p class="summary-poster-title" id="checkout-film-title">Dune: Echoes</p>
+                    <p class="summary-poster-meta" id="checkout-film-meta">THU DEC 10 • 19:30</p>
+                    <p class="summary-poster-meta" id="checkout-hall-line">VIP HALL 2</p>
+                    <p class="summary-poster-meta" id="checkout-seats-line">ROW B, SEATS 3 &amp; 4</p>
+                  </div>
+                </div>
+
+                <div class="totals">
+                  <div class="total-row">
+                    <span id="checkout-subtotal-label">2 × VIP Seats</span>
+                    <span class="money mono" id="checkout-subtotal">700 EGP</span>
+                  </div>
+                  <div class="total-row" id="discount-row">
+                    <span class="text-accent" id="discount-label">Student (-20%)</span>
+                    <span class="money mono text-accent" id="discount-amount">-140 EGP</span>
+                  </div>
+                  <div class="total-row" id="glasses-row">
+                    <span id="checkout-glasses-label">2 × 3D Glasses</span>
+                    <span class="money mono" id="checkout-glasses">70 EGP</span>
+                  </div>
+                  <div class="total-row">
+                    <span>Booking fee</span>
+                    <span class="money mono">25 EGP</span>
+                  </div>
+                  <div class="total-row grand">
+                    <span>Total due</span>
+                    <span class="money mono" id="checkout-total">655 EGP</span>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-block" id="confirm-pay-btn" data-action="confirm-pay">
+                  <span class="icon" aria-hidden="true">confirmation_number</span>
+                  <span id="pay-btn-label">Confirm &amp; Pay 655 EGP</span>
+                </button>
+
+                <p class="summary-note">Instant Digital Pass with QR Code generated after payment.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="mobile-bar">
+          <div class="mobile-bar-info">
+            <p class="mobile-bar-title" id="mobile-pay-total">655 EGP</p>
+            <p class="mobile-bar-meta">Total due • incl. fee</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-action="confirm-pay">
+            Pay Now
+            <span class="icon" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VIEW 4 — DIGITAL PASS
+           ============================================================ -->
+      <section class="view" data-view="pass" id="view-pass" hidden>
+        <div class="pass-page">
+          <div class="pass-card" id="pass-content">
+            <div class="pass-main">
+              <div class="pass-top">
+                <img class="pass-poster" id="pass-poster" src="assets/images/poster-dune-echoes.jpeg" alt="Film poster">
+                <div class="pass-title-wrap">
+                  <div class="pass-badges" id="pass-badges">
+                    <span class="badge badge-success" id="pass-status-badge">CONFIRMED</span>
+                    <span class="badge badge-accent" id="pass-tier-badge">VIP LOUNGE</span>
+                  </div>
+                  <h1 class="pass-title" id="pass-title">Dune: Echoes</h1>
+                  <p class="pass-meta" id="pass-meta">IMAX 3D • HALL 2 (VIP) • 155 MIN</p>
+                </div>
+              </div>
+
+              <div class="pass-grid">
+                <div>
+                  <span class="pass-label">TICKET ID</span>
+                  <span class="pass-value is-id" id="pass-ticket-id">#VS-8492</span>
+                </div>
+                <div>
+                  <span class="pass-label">SHOWTIME</span>
+                  <span class="pass-value" id="pass-showtime">THU DEC 10 • 19:30</span>
+                </div>
+                <div>
+                  <span class="pass-label">SEATS</span>
+                  <span class="pass-value" id="pass-seats">Row B, Seats 3 &amp; 4</span>
+                </div>
+                <div>
+                  <span class="pass-label">GUEST NAME</span>
+                  <span class="pass-value is-plain" id="pass-guest">Elena Vance</span>
+                </div>
+                <div>
+                  <span class="pass-label">ADD-ONS</span>
+                  <span class="pass-value is-plain" id="pass-addons">2 × 3D Glasses</span>
+                </div>
+                <div>
+                  <span class="pass-label">TOTAL PAID</span>
+                  <span class="pass-value is-gold" id="pass-total">655 EGP</span>
+                </div>
+              </div>
+
+              <div class="pass-actions no-print">
+                <button type="button" class="btn btn-primary" id="save-pass-btn">
+                  <span class="icon" aria-hidden="true">download</span>
+                  Save / Print Pass
+                </button>
+                <a href="#/tickets" class="btn btn-ghost">
+                  Manage Booking
+                </a>
+              </div>
+            </div>
+
+            <div class="pass-stub">
+              <span class="eyebrow">SCAN AT AUDITORIUM GATE</span>
+              <div class="qr-box" id="qr-box" aria-label="QR code for your ticket"></div>
+              <span class="pass-code" id="pass-code">VS-8492-B34</span>
+              <p class="pass-stub-note">Doors open 20 min before showtime. Present QR at Hall 2.</p>
+            </div>
+          </div>
+
+          <div class="pass-empty panel" id="pass-empty" hidden>
+            <span class="icon" aria-hidden="true">confirmation_number</span>
+            <h2 class="headline-md">No digital pass yet</h2>
+            <p class="text-muted body-md">Reserve a screening and your admission pass will appear here.</p>
+            <a href="#/schedule" class="btn btn-primary">Browse the Programme</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VIEW 5 — MY TICKETS
+           ============================================================ -->
+      <section class="view" data-view="tickets" id="view-tickets" hidden>
+        <div class="tickets-page">
+          <div class="container booking-layout">
+            <section>
+              <div class="page-title-row">
+                <h1 class="display-md">My Bookings</h1>
+                <div class="search-box ticket-search">
+                  <span class="icon" aria-hidden="true">search</span>
+                  <input id="booking-search" type="search" placeholder="Search by title, phone or Ticket ID (#VS-...)" aria-label="Search bookings" autocomplete="off">
+                </div>
+              </div>
+
+              <div class="bookings-list" id="bookings-list"></div>
+            </section>
+
+            <aside class="sticky-rail">
+              <div class="policy-card">
+                <h3 class="headline-sm">Cancellation Policy</h3>
+                <p>Cancel any reservation up to 2 hours before showtime for a full EGP refund to your original payment method.</p>
+                <a href="#/schedule" class="btn btn-primary btn-block" style="margin-top: 4px;">Book Another Film</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============ MOVIE DETAIL MODAL ============ -->
+  <div class="modal" id="film-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-poster">
+        <img id="modal-poster" src="assets/images/poster-dune-echoes.jpeg" alt="Movie poster">
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="modal-top">
+            <div class="modal-badges">
+              <span class="badge badge-accent" id="modal-format-badge">IMAX</span>
+              <span class="badge badge-gold" id="modal-meta-badge">★ 9.1 • 155 MIN</span>
+            </div>
+            <button type="button" class="btn-icon" id="modal-close" aria-label="Close movie details">
+              <span class="icon" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="modal-fields">
+            <h2 class="display-md" id="modal-title">Dune: Echoes</h2>
+            <p class="modal-director" id="modal-director">DIR. DENIS VILLENEUVE • HALL 2</p>
+            <p class="modal-desc" id="modal-desc">
+              An exiled navigator journeys across the glowing amber dunes of the southern hemisphere
+              to uncover an ancient acoustic vault before the twin suns eclipse.
+            </p>
+          </div>
+
+          <div class="modal-times">
+            <span class="eyebrow text-muted">SELECT SHOWTIME (<span id="modal-date-label">THU DEC 10</span>)</span>
+            <div class="time-options" id="modal-times"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div>
+            <span class="price-label">Ticket from</span>
+            <p class="price-strong" id="modal-price">210 EGP</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="modal-select-seats">
+            Select Seats
+            <span class="icon" aria-hidden="true">event_seat</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
+
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
