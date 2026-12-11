@@ -1,0 +1,13 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor and IDE files
+.idea/
+.vscode/
+*.suo
+*.user
+
+# Logs and temporary files
+*.log
+*.tmp
