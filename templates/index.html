@@ -6,10 +6,10 @@
   <meta name="description" content="Velvet Screen — a dark, cinematic cinema ticket reservation experience. Browse the programme, choose your seats, and carry your digital pass.">
   <meta name="theme-color" content="#110F10">
   <title>Velvet Screen — Cinema, in vivid dark.</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/fonts/symbols.css">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='assets/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/fonts/fonts.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/fonts/symbols.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -99,7 +99,7 @@
             </div>
 
             <aside class="hero-card" aria-label="Next showtime">
-              <img class="hero-card-poster" src="assets/images/poster-dune-echoes.jpeg" alt="Dune: Echoes poster">
+              <img class="hero-card-poster" src="{{ url_for('static', filename='assets/images/poster-dune-echoes.jpeg') }}" alt="Dune: Echoes poster">
               <div class="hero-card-body">
                 <span class="eyebrow text-accent">NEXT SHOWTIME</span>
                 <p class="hero-card-title">Dune: Echoes</p>
@@ -436,7 +436,7 @@
                 <span class="eyebrow text-accent">RESERVATION SUMMARY</span>
 
                 <div class="summary-poster">
-                  <img id="checkout-poster" src="assets/images/poster-dune-echoes.jpeg" alt="Dune: Echoes poster">
+                  <img id="checkout-poster" src="{{ url_for('static', filename='assets/images/poster-dune-echoes.jpeg') }}" alt="Dune: Echoes poster">
                   <div>
                     <p class="summary-poster-title" id="checkout-film-title">Dune: Echoes</p>
                     <p class="summary-poster-meta" id="checkout-film-meta">THU DEC 10 • 19:30</p>
@@ -499,7 +499,7 @@
           <div class="pass-card" id="pass-content">
             <div class="pass-main">
               <div class="pass-top">
-                <img class="pass-poster" id="pass-poster" src="assets/images/poster-dune-echoes.jpeg" alt="Film poster">
+                <img class="pass-poster" id="pass-poster" src="{{ url_for('static', filename='assets/images/poster-dune-echoes.jpeg') }}" alt="Film poster">
                 <div class="pass-title-wrap">
                   <div class="pass-badges" id="pass-badges">
                     <span class="badge badge-success" id="pass-status-badge">CONFIRMED</span>
@@ -601,7 +601,7 @@
   <div class="modal" id="film-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-poster">
-        <img id="modal-poster" src="assets/images/poster-dune-echoes.jpeg" alt="Movie poster">
+        <img id="modal-poster" src="{{ url_for('static', filename='assets/images/poster-dune-echoes.jpeg') }}" alt="Movie poster">
       </div>
       <div class="modal-body">
         <div>
@@ -647,7 +647,7 @@
   <!-- Toasts -->
   <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
 
-  <script src="js/vendor/qrcode.js"></script>
-  <script src="js/app.js"></script>
+  <script src="{{ url_for('static', filename='js/vendor/qrcode.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

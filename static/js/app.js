@@ -24,7 +24,7 @@
       format: "IMAX",
       hall: "Hall 2",
       price: 210,
-      poster: "assets/images/poster-dune-echoes.jpeg",
+      poster: "/static/assets/images/poster-dune-echoes.jpeg",
       times: ["16:30", "19:30", "22:15"],
       desc: "An exiled navigator journeys across the glowing amber dunes of the southern hemisphere to uncover an ancient acoustic vault before the twin suns eclipse."
     },
@@ -38,7 +38,7 @@
       format: "35MM",
       hall: "Hall 1",
       price: 170,
-      poster: "assets/images/poster-velvet-noir.jpg",
+      poster: "/static/assets/images/poster-velvet-noir.jpg",
       times: ["17:15", "20:00", "22:45"],
       desc: "Under neon-drenched rain in downtown Seoul, a jazz club archivist uncovers a reel of missing 35mm film that implicates the city's most powerful patron."
     },
@@ -52,7 +52,7 @@
       format: "IMAX",
       hall: "Hall 2",
       price: 210,
-      poster: "assets/images/poster-neon-drift.jpg",
+      poster: "/static/assets/images/poster-neon-drift.jpg",
       times: ["18:00", "21:15"],
       desc: "An underground street racer takes one final midnight run through Tokyo's subterranean expressways in a prototype electric coupe."
     },
@@ -66,7 +66,7 @@
       format: "35MM",
       hall: "Hall 1",
       price: 170,
-      poster: "assets/images/poster-past-lives.png",
+      poster: "/static/assets/images/poster-past-lives.png",
       times: ["17:15", "19:30", "22:00"],
       desc: "Screened from a newly struck 35mm archival print. Nora and Hae Sung, two deeply connected childhood sweethearts, reunite in New York for one fateful week."
     },
@@ -80,7 +80,7 @@
       format: "STD",
       hall: "Hall 4",
       price: 150,
-      poster: "assets/images/poster-golden-heist.jpg",
+      poster: "/static/assets/images/poster-golden-heist.jpg",
       times: ["16:45", "19:15", "21:45"],
       desc: "Set along the 1966 French Riviera, three retired jewel thieves stage one last sunlit caper during the Monte Carlo Grand Prix."
     },
@@ -94,7 +94,7 @@
       format: "IMAX",
       hall: "Hall 2",
       price: 210,
-      poster: "assets/images/poster-solaris.jpg",
+      poster: "/static/assets/images/poster-solaris.jpg",
       times: ["15:30", "20:15"],
       desc: "4K laser restoration presented in our large-format IMAX auditorium with uncompressed 12-channel sound."
     },
@@ -108,7 +108,7 @@
       format: "IMAX",
       hall: "Hall 3",
       price: 210,
-      poster: "assets/images/poster-abyssal.jpg",
+      poster: "/static/assets/images/poster-abyssal.jpg",
       times: ["18:30", "21:30"],
       desc: "A deep-sea research crew descends into an uncharted bioluminescent trench and discovers a submerged civilization pulsing with emerald light."
     },
@@ -122,7 +122,7 @@
       format: "35MM",
       hall: "Hall 1",
       price: 185,
-      poster: "assets/images/poster-crimson-opera.jpg",
+      poster: "/static/assets/images/poster-crimson-opera.jpg",
       times: ["19:00", "22:15"],
       desc: "Inside a candlelit Milanese opera house, a young soprano discovers that the theatre's cursed final act was written for her voice."
     },
@@ -136,7 +136,7 @@
       format: "STD",
       hall: "Hall 4",
       price: 150,
-      poster: "assets/images/poster-midnight-kyoto.jpg",
+      poster: "/static/assets/images/poster-midnight-kyoto.jpg",
       times: ["18:15", "21:15"],
       desc: "Japanese with English subtitles. A jazz vinyl collector traces a missing 1968 pressing through rain-soaked Gion."
     },
@@ -150,7 +150,7 @@
       format: "35MM",
       hall: "Hall 3",
       price: 185,
-      poster: "assets/images/poster-brutalist.png",
+      poster: "/static/assets/images/poster-brutalist.png",
       times: ["14:30", "19:00"],
       desc: "Includes a 15-minute intermission. Visionary architect Laszlo Toth rebuilds his life and legacy in postwar America."
     }
@@ -243,7 +243,7 @@
         id: "VS-8492",
         filmId: "dune-echoes",
         title: "Dune: Echoes",
-        poster: "assets/images/poster-dune-echoes.jpeg",
+        poster: "/static/assets/images/poster-dune-echoes.jpeg",
         format: "IMAX",
         date: "Thu Dec 10",
         dateShort: "THU DEC 10",
@@ -267,7 +267,7 @@
         id: "VS-8310",
         filmId: "velvet-noir",
         title: "Velvet Noir",
-        poster: "assets/images/poster-velvet-noir.jpg",
+        poster: "/static/assets/images/poster-velvet-noir.jpg",
         format: "35MM",
         date: "Sat Dec 12",
         dateShort: "SAT DEC 12",
@@ -291,7 +291,7 @@
         id: "VS-8104",
         filmId: "solaris",
         title: "Solaris: Restored",
-        poster: "assets/images/poster-solaris.jpg",
+        poster: "/static/assets/images/poster-solaris.jpg",
         format: "IMAX",
         date: "Dec 04",
         dateShort: "DEC 04",
