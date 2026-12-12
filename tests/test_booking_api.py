@@ -108,6 +108,46 @@ class BookingApiTests(unittest.TestCase):
                     response.close()
                 self.assertEqual((self.data_dir / "bookings.json").read_bytes(), original)
 
+    def test_non_string_tier_returns_json_400(self):
+        original = (self.data_dir / "bookings.json").read_bytes()
+        payload = self._payload()
+        payload["tier"] = []
+
+        response = self._post_booking(payload)
+        try:
+            self.assertEqual(response.status_code, 400)
+            self.assertEqual(response.content_type, "application/json")
+            self.assertIn("error", response.get_json())
+        finally:
+            response.close()
+        self.assertEqual((self.data_dir / "bookings.json").read_bytes(), original)
+
+    def test_supplied_blank_guest_email_is_rejected(self):
+        original = (self.data_dir / "bookings.json").read_bytes()
+        payload = self._payload()
+        payload["mode"] = "guest"
+        payload["guest"] = {"name": "Test Guest", "email": "   "}
+
+        response = self._post_booking(payload)
+        try:
+            self.assertEqual(response.status_code, 400)
+            self.assertIn("error", response.get_json())
+        finally:
+            response.close()
+        self.assertEqual((self.data_dir / "bookings.json").read_bytes(), original)
+
+    def test_guest_checkout_may_omit_email(self):
+        payload = self._payload()
+        payload["mode"] = "guest"
+        payload["guest"] = {"name": "Test Guest", "phone": "+20 100 000 0000"}
+
+        response = self._post_booking(payload)
+        try:
+            self.assertEqual(response.status_code, 201)
+            self.assertEqual(response.get_json()["booking"]["email"], "")
+        finally:
+            response.close()
+
     def test_unavailable_or_duplicate_seats_do_not_create_booking(self):
         original = (self.data_dir / "bookings.json").read_bytes()
 

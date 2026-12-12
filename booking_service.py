@@ -128,6 +128,8 @@ class BookingService:
         if time_value not in film["times"]:
             raise BookingError("Unknown showtime.")
 
+        if not isinstance(tier_key, str):
+            raise BookingError("Unknown seat tier.")
         tier = catalog["tiers"].get(tier_key)
         if tier is None:
             raise BookingError("Unknown seat tier.")
@@ -183,12 +185,16 @@ class BookingService:
         if not name:
             raise BookingError("Guest name is required.")
 
-        email = self._text(guest.get("email"))
         mode = payload.get("mode", "guest")
         if mode not in ("register", "guest"):
             raise BookingError("Unknown checkout mode.")
+
+        email_supplied = "email" in guest
+        email = self._text(guest.get("email"))
         if mode == "register" and not email:
             raise BookingError("Guest email is required for registration.")
+        if email_supplied and not email:
+            raise BookingError("Guest email must be a non-empty string.")
 
         phone = self._text(guest.get("phone"))
         return name, email, phone
