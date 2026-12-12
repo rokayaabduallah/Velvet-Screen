@@ -1,0 +1,202 @@
+{
+  "dates": [
+    {
+      "label": "Thu Dec 10",
+      "short": "THU DEC 10"
+    },
+    {
+      "label": "Fri Dec 11",
+      "short": "FRI DEC 11"
+    },
+    {
+      "label": "Sat Dec 12",
+      "short": "SAT DEC 12"
+    },
+    {
+      "label": "Sun Dec 13",
+      "short": "SUN DEC 13"
+    }
+  ],
+  "films": [
+    {
+      "id": "dune-echoes",
+      "row": "now",
+      "title": "Dune: Echoes",
+      "director": "Denis Villeneuve",
+      "runtime": "155 MIN",
+      "rating": "9.1",
+      "format": "IMAX",
+      "hall": "Hall 2",
+      "price": 210,
+      "poster": "/static/assets/images/poster-dune-echoes.jpeg",
+      "times": ["16:30", "19:30", "22:15"],
+      "desc": "An exiled navigator journeys across the glowing amber dunes of the southern hemisphere to uncover an ancient acoustic vault before the twin suns eclipse."
+    },
+    {
+      "id": "velvet-noir",
+      "row": "now",
+      "title": "Velvet Noir",
+      "director": "Park Chan-wook",
+      "runtime": "114 MIN",
+      "rating": "8.7",
+      "format": "35MM",
+      "hall": "Hall 1",
+      "price": 170,
+      "poster": "/static/assets/images/poster-velvet-noir.jpg",
+      "times": ["17:15", "20:00", "22:45"],
+      "desc": "Under neon-drenched rain in downtown Seoul, a jazz club archivist uncovers a reel of missing 35mm film that implicates the city's most powerful patron."
+    },
+    {
+      "id": "neon-drift",
+      "row": "now",
+      "title": "Neon Drift: Tokyo",
+      "director": "Joseph Kosinski",
+      "runtime": "128 MIN",
+      "rating": "8.4",
+      "format": "IMAX",
+      "hall": "Hall 2",
+      "price": 210,
+      "poster": "/static/assets/images/poster-neon-drift.jpg",
+      "times": ["18:00", "21:15"],
+      "desc": "An underground street racer takes one final midnight run through Tokyo's subterranean expressways in a prototype electric coupe."
+    },
+    {
+      "id": "past-lives",
+      "row": "now",
+      "title": "Past Lives",
+      "director": "Celine Song",
+      "runtime": "106 MIN",
+      "rating": "8.9",
+      "format": "35MM",
+      "hall": "Hall 1",
+      "price": 170,
+      "poster": "/static/assets/images/poster-past-lives.png",
+      "times": ["17:15", "19:30", "22:00"],
+      "desc": "Screened from a newly struck 35mm archival print. Nora and Hae Sung, two deeply connected childhood sweethearts, reunite in New York for one fateful week."
+    },
+    {
+      "id": "golden-heist",
+      "row": "now",
+      "title": "The Golden Heist",
+      "director": "Steven Soderbergh",
+      "runtime": "122 MIN",
+      "rating": "8.2",
+      "format": "STD",
+      "hall": "Hall 4",
+      "price": 150,
+      "poster": "/static/assets/images/poster-golden-heist.jpg",
+      "times": ["16:45", "19:15", "21:45"],
+      "desc": "Set along the 1966 French Riviera, three retired jewel thieves stage one last sunlit caper during the Monte Carlo Grand Prix."
+    },
+    {
+      "id": "solaris",
+      "row": "now",
+      "title": "Solaris: Restored",
+      "director": "Andrei Tarkovsky",
+      "runtime": "167 MIN",
+      "rating": "9.0",
+      "format": "IMAX",
+      "hall": "Hall 2",
+      "price": 210,
+      "poster": "/static/assets/images/poster-solaris.jpg",
+      "times": ["15:30", "20:15"],
+      "desc": "4K laser restoration presented in our large-format IMAX auditorium with uncompressed 12-channel sound."
+    },
+    {
+      "id": "abyssal",
+      "row": "cult",
+      "title": "Abyssal Horizon",
+      "director": "James Cameron",
+      "runtime": "134 MIN",
+      "rating": "8.5",
+      "format": "IMAX",
+      "hall": "Hall 3",
+      "price": 210,
+      "poster": "/static/assets/images/poster-abyssal.jpg",
+      "times": ["18:30", "21:30"],
+      "desc": "A deep-sea research crew descends into an uncharted bioluminescent trench and discovers a submerged civilization pulsing with emerald light."
+    },
+    {
+      "id": "crimson-opera",
+      "row": "cult",
+      "title": "The Crimson Opera",
+      "director": "Luca Guadagnino",
+      "runtime": "142 MIN",
+      "rating": "8.8",
+      "format": "35MM",
+      "hall": "Hall 1",
+      "price": 185,
+      "poster": "/static/assets/images/poster-crimson-opera.jpg",
+      "times": ["19:00", "22:15"],
+      "desc": "Inside a candlelit Milanese opera house, a young soprano discovers that the theatre's cursed final act was written for her voice."
+    },
+    {
+      "id": "kyoto",
+      "row": "cult",
+      "title": "Midnight in Kyoto",
+      "director": "Kenji Sato",
+      "runtime": "118 MIN",
+      "rating": "8.6",
+      "format": "STD",
+      "hall": "Hall 4",
+      "price": 150,
+      "poster": "/static/assets/images/poster-midnight-kyoto.jpg",
+      "times": ["18:15", "21:15"],
+      "desc": "Japanese with English subtitles. A jazz vinyl collector traces a missing 1968 pressing through rain-soaked Gion."
+    },
+    {
+      "id": "brutalist",
+      "row": "cult",
+      "title": "The Brutalist",
+      "director": "Brady Corbet",
+      "runtime": "215 MIN",
+      "rating": "8.9",
+      "format": "35MM",
+      "hall": "Hall 3",
+      "price": 185,
+      "poster": "/static/assets/images/poster-brutalist.png",
+      "times": ["14:30", "19:00"],
+      "desc": "Includes a 15-minute intermission. Visionary architect Laszlo Toth rebuilds his life and legacy in postwar America."
+    }
+  ],
+  "tiers": {
+    "std": {
+      "label": "Standard",
+      "price": 180,
+      "rows": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "cols": 10,
+      "aisle": 6,
+      "occupied": ["C4", "C5", "D5", "D6", "E5", "E6", "F4", "F5"],
+      "defaultSeats": ["F7", "F8"],
+      "hallLabel": "STANDARD AUDITORIUM — 80 SEATS",
+      "legend": "Available (180 EGP)"
+    },
+    "vip": {
+      "label": "VIP",
+      "price": 350,
+      "rows": ["A", "B", "C", "D"],
+      "cols": 6,
+      "aisle": 4,
+      "occupied": ["B2", "C3", "C4"],
+      "defaultSeats": ["B3", "B4"],
+      "hallLabel": "VIP BOUTIQUE HALL — 24 LUXURY RECLINERS",
+      "legend": "Available (350 EGP)"
+    }
+  },
+  "discounts": [
+    {
+      "rate": 0,
+      "label": "Standard (0%)"
+    },
+    {
+      "rate": 0.2,
+      "label": "Student (-20%)"
+    },
+    {
+      "rate": 0.3,
+      "label": "Child (-30%)"
+    }
+  ],
+  "booking_fee": 25,
+  "glasses_price": 35
+}
