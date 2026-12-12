@@ -1,189 +1,33 @@
 /* ============================================================
    VELVET SCREEN — Unified cinema reservation template
-   Front-end only: state, routing, booking flow, localStorage.
+   Flask/JSON-backed state, routing, booking flow, and API calls.
    ============================================================ */
 (function () {
   "use strict";
 
-  /* ---------- Data ---------- */
-  var DATES = [
-    { label: "Thu Dec 10", short: "THU DEC 10" },
-    { label: "Fri Dec 11", short: "FRI DEC 11" },
-    { label: "Sat Dec 12", short: "SAT DEC 12" },
-    { label: "Sun Dec 13", short: "SUN DEC 13" }
-  ];
-
-  var FILMS = [
-    {
-      id: "dune-echoes",
-      row: "now",
-      title: "Dune: Echoes",
-      director: "Denis Villeneuve",
-      runtime: "155 MIN",
-      rating: "9.1",
-      format: "IMAX",
-      hall: "Hall 2",
-      price: 210,
-      poster: "/static/assets/images/poster-dune-echoes.jpeg",
-      times: ["16:30", "19:30", "22:15"],
-      desc: "An exiled navigator journeys across the glowing amber dunes of the southern hemisphere to uncover an ancient acoustic vault before the twin suns eclipse."
-    },
-    {
-      id: "velvet-noir",
-      row: "now",
-      title: "Velvet Noir",
-      director: "Park Chan-wook",
-      runtime: "114 MIN",
-      rating: "8.7",
-      format: "35MM",
-      hall: "Hall 1",
-      price: 170,
-      poster: "/static/assets/images/poster-velvet-noir.jpg",
-      times: ["17:15", "20:00", "22:45"],
-      desc: "Under neon-drenched rain in downtown Seoul, a jazz club archivist uncovers a reel of missing 35mm film that implicates the city's most powerful patron."
-    },
-    {
-      id: "neon-drift",
-      row: "now",
-      title: "Neon Drift: Tokyo",
-      director: "Joseph Kosinski",
-      runtime: "128 MIN",
-      rating: "8.4",
-      format: "IMAX",
-      hall: "Hall 2",
-      price: 210,
-      poster: "/static/assets/images/poster-neon-drift.jpg",
-      times: ["18:00", "21:15"],
-      desc: "An underground street racer takes one final midnight run through Tokyo's subterranean expressways in a prototype electric coupe."
-    },
-    {
-      id: "past-lives",
-      row: "now",
-      title: "Past Lives",
-      director: "Celine Song",
-      runtime: "106 MIN",
-      rating: "8.9",
-      format: "35MM",
-      hall: "Hall 1",
-      price: 170,
-      poster: "/static/assets/images/poster-past-lives.png",
-      times: ["17:15", "19:30", "22:00"],
-      desc: "Screened from a newly struck 35mm archival print. Nora and Hae Sung, two deeply connected childhood sweethearts, reunite in New York for one fateful week."
-    },
-    {
-      id: "golden-heist",
-      row: "now",
-      title: "The Golden Heist",
-      director: "Steven Soderbergh",
-      runtime: "122 MIN",
-      rating: "8.2",
-      format: "STD",
-      hall: "Hall 4",
-      price: 150,
-      poster: "/static/assets/images/poster-golden-heist.jpg",
-      times: ["16:45", "19:15", "21:45"],
-      desc: "Set along the 1966 French Riviera, three retired jewel thieves stage one last sunlit caper during the Monte Carlo Grand Prix."
-    },
-    {
-      id: "solaris",
-      row: "now",
-      title: "Solaris: Restored",
-      director: "Andrei Tarkovsky",
-      runtime: "167 MIN",
-      rating: "9.0",
-      format: "IMAX",
-      hall: "Hall 2",
-      price: 210,
-      poster: "/static/assets/images/poster-solaris.jpg",
-      times: ["15:30", "20:15"],
-      desc: "4K laser restoration presented in our large-format IMAX auditorium with uncompressed 12-channel sound."
-    },
-    {
-      id: "abyssal",
-      row: "cult",
-      title: "Abyssal Horizon",
-      director: "James Cameron",
-      runtime: "134 MIN",
-      rating: "8.5",
-      format: "IMAX",
-      hall: "Hall 3",
-      price: 210,
-      poster: "/static/assets/images/poster-abyssal.jpg",
-      times: ["18:30", "21:30"],
-      desc: "A deep-sea research crew descends into an uncharted bioluminescent trench and discovers a submerged civilization pulsing with emerald light."
-    },
-    {
-      id: "crimson-opera",
-      row: "cult",
-      title: "The Crimson Opera",
-      director: "Luca Guadagnino",
-      runtime: "142 MIN",
-      rating: "8.8",
-      format: "35MM",
-      hall: "Hall 1",
-      price: 185,
-      poster: "/static/assets/images/poster-crimson-opera.jpg",
-      times: ["19:00", "22:15"],
-      desc: "Inside a candlelit Milanese opera house, a young soprano discovers that the theatre's cursed final act was written for her voice."
-    },
-    {
-      id: "kyoto",
-      row: "cult",
-      title: "Midnight in Kyoto",
-      director: "Kenji Sato",
-      runtime: "118 MIN",
-      rating: "8.6",
-      format: "STD",
-      hall: "Hall 4",
-      price: 150,
-      poster: "/static/assets/images/poster-midnight-kyoto.jpg",
-      times: ["18:15", "21:15"],
-      desc: "Japanese with English subtitles. A jazz vinyl collector traces a missing 1968 pressing through rain-soaked Gion."
-    },
-    {
-      id: "brutalist",
-      row: "cult",
-      title: "The Brutalist",
-      director: "Brady Corbet",
-      runtime: "215 MIN",
-      rating: "8.9",
-      format: "35MM",
-      hall: "Hall 3",
-      price: 185,
-      poster: "/static/assets/images/poster-brutalist.png",
-      times: ["14:30", "19:00"],
-      desc: "Includes a 15-minute intermission. Visionary architect Laszlo Toth rebuilds his life and legacy in postwar America."
+  /* ---------- API helpers ---------- */
+  async function requestJSON(url, options) {
+    var response;
+    try {
+      response = await fetch(url, options);
+    } catch (error) {
+      throw new Error("Could not reach the cinema server.");
     }
-  ];
 
-  var TIERS = {
-    std: {
-      label: "Standard",
-      price: 180,
-      rows: ["A", "B", "C", "D", "E", "F", "G", "H"],
-      cols: 10,
-      aisle: 6,
-      occupied: { C4: 1, C5: 1, D5: 1, D6: 1, E5: 1, E6: 1, F4: 1, F5: 1 },
-      defaultSeats: ["F7", "F8"],
-      hallLabel: "STANDARD AUDITORIUM — 80 SEATS",
-      legend: "Available (180 EGP)"
-    },
-    vip: {
-      label: "VIP",
-      price: 350,
-      rows: ["A", "B", "C", "D"],
-      cols: 6,
-      aisle: 4,
-      occupied: { B2: 1, C3: 1, C4: 1 },
-      defaultSeats: ["B3", "B4"],
-      hallLabel: "VIP BOUTIQUE HALL — 24 LUXURY RECLINERS",
-      legend: "Available (350 EGP)"
+    var body = null;
+    try {
+      body = await response.json();
+    } catch (error) {
+      body = null;
     }
-  };
 
-  var STORAGE_KEY = "velvetScreen.bookings.v1";
-  var BOOKING_FEE = 25;
-  var GLASSES_PRICE = 35;
+    if (!response.ok) {
+      throw new Error(
+        (body && body.error) || "Request failed with status " + response.status + "."
+      );
+    }
+    return body || {};
+  }
 
   /* ---------- DOM helpers ---------- */
   function $(sel, root) {
@@ -208,7 +52,7 @@
   }
 
   function getFilm(id) {
-    return FILMS.filter(function (film) { return film.id === id; })[0] || FILMS[0];
+    return state.films.filter(function (film) { return film.id === id; })[0] || state.films[0];
   }
 
   function sortSeats(seats) {
@@ -236,105 +80,6 @@
     return sortSeats(seats).join(", ");
   }
 
-  /* ---------- Seed bookings ---------- */
-  function seedBookings() {
-    return [
-      {
-        id: "VS-8492",
-        filmId: "dune-echoes",
-        title: "Dune: Echoes",
-        poster: "/static/assets/images/poster-dune-echoes.jpeg",
-        format: "IMAX",
-        date: "Thu Dec 10",
-        dateShort: "THU DEC 10",
-        time: "19:30",
-        hall: "Hall 2 (VIP)",
-        tier: "vip",
-        tierLabel: "VIP",
-        seats: ["B3", "B4"],
-        total: 655,
-        discountLabel: "Student (-20%)",
-        glasses: true,
-        glassesPairs: 2,
-        name: "Elena Vance",
-        email: "elena.vance@cinema.org",
-        phone: "+20 100 234 8910",
-        status: "confirmed",
-        refunded: 0,
-        createdAt: 1765350000000
-      },
-      {
-        id: "VS-8310",
-        filmId: "velvet-noir",
-        title: "Velvet Noir",
-        poster: "/static/assets/images/poster-velvet-noir.jpg",
-        format: "35MM",
-        date: "Sat Dec 12",
-        dateShort: "SAT DEC 12",
-        time: "20:00",
-        hall: "Hall 1",
-        tier: "std",
-        tierLabel: "Standard",
-        seats: ["D2"],
-        total: 180,
-        discountLabel: "Standard (0%)",
-        glasses: false,
-        glassesPairs: 0,
-        name: "Elena Vance",
-        email: "elena.vance@cinema.org",
-        phone: "+20 100 234 8910",
-        status: "confirmed",
-        refunded: 0,
-        createdAt: 1765200000000
-      },
-      {
-        id: "VS-8104",
-        filmId: "solaris",
-        title: "Solaris: Restored",
-        poster: "/static/assets/images/poster-solaris.jpg",
-        format: "IMAX",
-        date: "Dec 04",
-        dateShort: "DEC 04",
-        time: "20:15",
-        hall: "Hall 2",
-        tier: "std",
-        tierLabel: "Standard",
-        seats: ["D5"],
-        total: 210,
-        discountLabel: "Standard (0%)",
-        glasses: false,
-        glassesPairs: 0,
-        name: "Elena Vance",
-        email: "elena.vance@cinema.org",
-        phone: "+20 100 234 8910",
-        status: "cancelled",
-        refunded: 210,
-        createdAt: 1764700000000
-      }
-    ];
-  }
-
-  function loadBookings() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch (error) {
-      /* localStorage unavailable — fall back to seeds */
-    }
-    return seedBookings();
-  }
-
-  function saveBookings() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.bookings));
-    } catch (error) {
-      /* ignore */
-    }
-  }
-
   /* ---------- State ---------- */
   var state = {
     view: "schedule",
@@ -344,27 +89,90 @@
     filmId: "dune-echoes",
     showtime: "19:30",
     tier: "vip",
-    seats: TIERS.vip.defaultSeats.slice(),
+    seats: [],
+    occupiedSeats: [],
+    seatDefaultsPending: true,
     mode: "register",
     account: {
       name: "Elena Vance",
       email: "elena.vance@cinema.org",
-      phone: "+20 100 234 8910",
-      password: "velvet-screen"
+      phone: "+20 100 234 8910"
     },
-    discountRate: 0.2,
-    discountLabel: "Student (-20%)",
+    discountRate: 0,
+    discountLabel: "",
     glasses: true,
     payment: "card",
-    bookings: loadBookings(),
+    films: [],
+    dates: [],
+    tiers: {},
+    discounts: [],
+    bookingFee: 0,
+    glassesPrice: 0,
+    bookings: [],
     activePassId: null,
     bookingQuery: "",
     processing: false
   };
 
-  state.activePassId = (state.bookings.filter(function (b) {
-    return b.status === "confirmed";
-  })[0] || state.bookings[0] || {}).id || null;
+  async function loadInitialData() {
+    var results = await Promise.all([
+      requestJSON("/api/catalog"),
+      requestJSON("/api/bookings")
+    ]);
+    var catalog = results[0].catalog;
+    if (
+      !catalog ||
+      !Array.isArray(catalog.films) ||
+      !Array.isArray(catalog.dates) ||
+      !catalog.tiers ||
+      !Array.isArray(catalog.discounts)
+    ) {
+      throw new Error("The catalogue response is incomplete.");
+    }
+    if (!catalog.films.length || !catalog.dates.length) {
+      throw new Error("The catalogue is empty.");
+    }
+
+    state.films = catalog.films;
+    state.dates = catalog.dates;
+    state.tiers = catalog.tiers;
+    state.discounts = catalog.discounts;
+    state.bookingFee = Number(catalog.booking_fee) || 0;
+    state.glassesPrice = Number(catalog.glasses_price) || 0;
+    state.bookings = Array.isArray(results[1].bookings) ? results[1].bookings : [];
+
+    var preferred = getFilm("dune-echoes");
+    state.filmId = preferred.id;
+    state.showtime =
+      preferred.times.indexOf("19:30") !== -1 ? "19:30" : preferred.times[0];
+    state.tier = state.tiers.vip ? "vip" : Object.keys(state.tiers)[0];
+
+    var defaultDiscount =
+      state.discounts.filter(function (discount) {
+        return Math.abs(Number(discount.rate) - 0.2) < 0.0001;
+      })[0] || state.discounts[0];
+    if (defaultDiscount) {
+      state.discountRate = Number(defaultDiscount.rate);
+      state.discountLabel = defaultDiscount.label;
+    }
+
+    updateActivePass();
+  }
+
+  async function refreshBookings() {
+    var data = await requestJSON("/api/bookings");
+    state.bookings = Array.isArray(data.bookings) ? data.bookings : [];
+    updateActivePass();
+  }
+
+  function updateActivePass() {
+    state.activePassId =
+      (state.bookings.filter(function (booking) {
+        return booking.status === "confirmed";
+      })[0] ||
+        state.bookings[0] ||
+        {}).id || null;
+  }
 
   /* ---------- Toasts ---------- */
   function toast(message, type) {
@@ -387,7 +195,7 @@
     ["now", "cult"].forEach(function (row) {
       var el = $("#carousel-" + row);
       if (!el) return;
-      var films = FILMS.filter(function (film) {
+      var films = state.films.filter(function (film) {
         var matchesFormat = state.format === "ALL" || film.format === state.format;
         var haystack = (film.title + " " + film.director).toLowerCase();
         var matchesQuery = !query || haystack.indexOf(query) !== -1;
@@ -442,7 +250,7 @@
     var title = $("#mobile-film-title");
     var meta = $("#mobile-film-meta");
     if (title) title.textContent = film.title;
-    if (meta) meta.textContent = DATES[state.dateIndex].short + " • " + state.showtime + " • " + film.format;
+    if (meta) meta.textContent = state.dates[state.dateIndex].short + " • " + state.showtime + " • " + film.format;
   }
 
   /* ---------- Modal ---------- */
@@ -465,7 +273,7 @@
     $("#modal-title").textContent = film.title;
     $("#modal-director").textContent = "DIR. " + film.director.toUpperCase() + " • " + film.hall.toUpperCase();
     $("#modal-desc").textContent = film.desc;
-    $("#modal-date-label").textContent = DATES[state.dateIndex].short;
+    $("#modal-date-label").textContent = state.dates[state.dateIndex].short;
     $("#modal-price").textContent = money(film.price);
 
     renderModalTimes();
@@ -512,14 +320,20 @@
     if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
   }
 
+  function beginSeatSelection(filmId, showtime) {
+    var film = getFilm(filmId);
+    state.filmId = film.id;
+    state.showtime = showtime || film.times[0];
+    state.tier = state.tiers.vip ? "vip" : Object.keys(state.tiers)[0];
+    state.seats = (state.tiers[state.tier].defaultSeats || []).slice();
+    state.seatDefaultsPending = true;
+    navigate("seats");
+  }
+
   function startBookingFromModal() {
     if (!modalFilm) return;
-    state.filmId = modalFilm.id;
-    state.showtime = modalTime;
-    state.tier = "vip";
-    state.seats = TIERS.vip.defaultSeats.slice();
     closeModal();
-    navigate("seats");
+    beginSeatSelection(modalFilm.id, modalTime);
   }
 
   /* ---------- Seats ---------- */
@@ -537,7 +351,7 @@
   }
 
   function renderSeatGrid() {
-    var tier = TIERS[state.tier];
+    var tier = state.tiers[state.tier];
     var isVip = state.tier === "vip";
     var grid = $("#seat-grid");
     var html = "";
@@ -549,7 +363,7 @@
       for (var seat = 1; seat <= tier.cols; seat++) {
         if (seat === tier.aisle) html += '<span class="aisle" aria-hidden="true"></span>';
         var code = row + seat;
-        var occupied = !!tier.occupied[code];
+        var occupied = state.occupiedSeats.indexOf(code) !== -1;
         var selected = state.seats.indexOf(code) !== -1;
         var label = occupied ? "×" : String(seat);
 
@@ -579,9 +393,9 @@
 
   function renderSeatSummary() {
     var count = state.seats.length;
-    var price = TIERS[state.tier].price;
+    var price = state.tiers[state.tier].price;
     var subtotal = count * price;
-    var fee = count ? BOOKING_FEE : 0;
+    var fee = count ? state.bookingFee : 0;
     var total = subtotal + fee;
     var wrap = $("#selected-seats");
 
@@ -599,7 +413,7 @@
       }).join("");
     }
 
-    $("#ticket-count-label").textContent = count + " × " + TIERS[state.tier].label + " (" + price + " EGP)";
+    $("#ticket-count-label").textContent = count + " × " + state.tiers[state.tier].label + " (" + price + " EGP)";
     $("#subtotal-amount").textContent = money(subtotal);
     $("#fee-amount").textContent = money(fee);
     $("#total-amount").textContent = money(total);
@@ -610,13 +424,59 @@
     if (mobileTotal) mobileTotal.textContent = "Total: " + money(total) + " (incl. fee)";
   }
 
-  function renderSeatView() {
+  var seatRequestId = 0;
+
+  function allSeats(tier) {
+    var seats = [];
+    tier.rows.forEach(function (row) {
+      for (var number = 1; number <= tier.cols; number++) {
+        seats.push(row + number);
+      }
+    });
+    return seats;
+  }
+
+  function applyDefaultSeats() {
+    var tier = state.tiers[state.tier];
+    var occupied = state.occupiedSeats;
+
+    if (!state.seatDefaultsPending) {
+      state.seats = state.seats.filter(function (seat) {
+        return occupied.indexOf(seat) === -1;
+      });
+      return;
+    }
+
+    var defaults = tier.defaultSeats || [];
+    var kept = defaults.filter(function (seat) {
+      return occupied.indexOf(seat) === -1;
+    });
+    var available = allSeats(tier).filter(function (seat) {
+      return occupied.indexOf(seat) === -1 && kept.indexOf(seat) === -1;
+    });
+    var needed = Math.max(0, defaults.length - kept.length);
+    state.seats = kept.concat(available.slice(0, needed));
+    state.seatDefaultsPending = false;
+  }
+
+  function seatAvailabilityUrl() {
+    var date = state.dates[state.dateIndex] || state.dates[0];
+    return (
+      "/api/seat-availability?filmId=" + encodeURIComponent(state.filmId) +
+      "&date=" + encodeURIComponent(date.label) +
+      "&time=" + encodeURIComponent(state.showtime) +
+      "&tier=" + encodeURIComponent(state.tier)
+    );
+  }
+
+  function renderSeatViewHeader() {
     var film = getFilm(state.filmId);
-    var tier = TIERS[state.tier];
+    var tier = state.tiers[state.tier];
+    if (!film || !tier) return;
 
     $("#seat-film-title").textContent = film.title;
     $("#seat-film-meta").textContent =
-      DATES[state.dateIndex].short + " • " + state.showtime + " • " + film.hall.toUpperCase();
+      state.dates[state.dateIndex].short + " • " + state.showtime + " • " + film.hall.toUpperCase();
 
     $$(".tier-btn").forEach(function (button) {
       var active = button.getAttribute("data-tier") === state.tier;
@@ -626,19 +486,53 @@
 
     $("#hall-label").textContent = tier.hallLabel;
     $("#legend-available").textContent = tier.legend;
+  }
 
+  function renderSeatView() {
+    renderSeatViewHeader();
     renderSeatGrid();
     renderSeatSummary();
   }
 
-  function setTier(tierKey) {
-    if (!TIERS[tierKey] || state.tier === tierKey) {
-      if (state.tier === tierKey) renderSeatView();
-      return;
+  async function loadSeatView() {
+    var requestId = ++seatRequestId;
+    renderSeatViewHeader();
+
+    var grid = $("#seat-grid");
+    grid.className = "seat-grid" + (state.tier === "vip" ? "" : " is-std");
+    grid.innerHTML = '<p class="empty-note">Loading seat availability…</p>';
+    renderSeatSummary();
+
+    try {
+      var data = await requestJSON(seatAvailabilityUrl());
+      if (requestId !== seatRequestId || state.view !== "seats") return;
+      state.occupiedSeats = Array.isArray(data.occupied) ? data.occupied : [];
+      applyDefaultSeats();
+      renderSeatView();
+    } catch (error) {
+      if (requestId !== seatRequestId || state.view !== "seats") return;
+      state.occupiedSeats = [];
+      state.seats = [];
+      renderSeatViewHeader();
+      renderSeatSummary();
+      grid.innerHTML =
+        '<p class="empty-note">Could not load seat availability. ' +
+          '<button type="button" class="btn btn-primary btn-sm" id="retry-seats">Retry</button>' +
+        "</p>";
+      var retry = $("#retry-seats");
+      if (retry) retry.addEventListener("click", loadSeatView);
+      toast(error.message, "error");
     }
-    state.tier = tierKey;
-    state.seats = TIERS[tierKey].defaultSeats.slice();
-    renderSeatView();
+  }
+
+  function setTier(tierKey) {
+    if (!state.tiers[tierKey]) return;
+    if (state.tier !== tierKey) {
+      state.tier = tierKey;
+      state.seats = (state.tiers[tierKey].defaultSeats || []).slice();
+      state.seatDefaultsPending = true;
+    }
+    loadSeatView();
   }
 
   function toggleSeat(code, fromGrid) {
@@ -677,10 +571,10 @@
   /* ---------- Checkout ---------- */
   function checkoutTotals() {
     var count = state.seats.length;
-    var subtotal = count * TIERS[state.tier].price;
+    var subtotal = count * state.tiers[state.tier].price;
     var discount = Math.round(subtotal * state.discountRate);
-    var glasses = state.glasses ? count * GLASSES_PRICE : 0;
-    var fee = count ? BOOKING_FEE : 0;
+    var glasses = state.glasses ? count * state.glassesPrice : 0;
+    var fee = count ? state.bookingFee : 0;
     return {
       count: count,
       subtotal: subtotal,
@@ -699,13 +593,13 @@
     $("#checkout-poster").src = film.poster;
     $("#checkout-poster").alt = film.title + " poster";
     $("#checkout-film-title").textContent = film.title;
-    $("#checkout-film-meta").textContent = DATES[state.dateIndex].short + " • " + state.showtime;
+    $("#checkout-film-meta").textContent = state.dates[state.dateIndex].short + " • " + state.showtime;
     $("#checkout-hall-line").textContent = (state.tier === "vip" ? "VIP " : "") + film.hall.toUpperCase();
     $("#checkout-seats-line").textContent = hasSeats
       ? seatText(state.seats).toUpperCase()
       : "NO SEATS SELECTED";
 
-    $("#checkout-subtotal-label").textContent = totals.count + " × " + TIERS[state.tier].label + " Seats";
+    $("#checkout-subtotal-label").textContent = totals.count + " × " + state.tiers[state.tier].label + " Seats";
     $("#checkout-subtotal").textContent = money(totals.subtotal);
 
     $("#discount-row").hidden = state.discountRate === 0;
@@ -723,7 +617,7 @@
       : "Confirm & Pay " + money(totals.total);
 
     $("#glasses-pairs-label").textContent = String(totals.count);
-    $("#glasses-price-label").textContent = state.glasses ? "+" + money(totals.count * GLASSES_PRICE) : "+0 EGP";
+    $("#glasses-price-label").textContent = state.glasses ? "+" + money(totals.count * state.glassesPrice) : "+0 EGP";
 
     $$("[data-action='confirm-pay']").forEach(function (button) {
       button.disabled = !hasSeats || state.processing;
@@ -753,52 +647,28 @@
     $("#glasses-toggle").checked = state.glasses;
   }
 
-  function createBooking() {
-    var film = getFilm(state.filmId);
-    var totals = checkoutTotals();
-    var seats = sortSeats(state.seats);
-    var booking = {
-      id: nextTicketId(),
-      filmId: film.id,
-      title: film.title,
-      poster: film.poster,
-      format: film.format,
-      date: DATES[state.dateIndex].label,
-      dateShort: DATES[state.dateIndex].short,
-      time: state.showtime,
-      hall: film.hall + (state.tier === "vip" ? " (VIP)" : ""),
-      tier: state.tier,
-      tierLabel: TIERS[state.tier].label,
-      seats: seats,
-      total: totals.total,
-      discountLabel: state.discountLabel,
-      glasses: state.glasses,
-      glassesPairs: state.glasses ? totals.count : 0,
+  function bookingPayload() {
+    var email = state.account.email.trim();
+    var guest = {
       name: state.account.name.trim(),
-      email: state.account.email.trim(),
-      phone: state.account.phone.trim(),
-      status: "confirmed",
-      refunded: 0,
-      createdAt: Date.now()
+      phone: state.account.phone.trim()
     };
+    if (email) guest.email = email;
 
-    state.bookings.unshift(booking);
-    saveBookings();
-    state.activePassId = booking.id;
-    return booking;
+    return {
+      filmId: state.filmId,
+      date: state.dates[state.dateIndex].label,
+      time: state.showtime,
+      tier: state.tier,
+      seats: sortSeats(state.seats),
+      discountRate: state.discountRate,
+      glasses: state.glasses,
+      mode: state.mode,
+      guest: guest
+    };
   }
 
-  function nextTicketId() {
-    var used = {};
-    state.bookings.forEach(function (booking) { used[booking.id] = true; });
-    var id;
-    do {
-      id = "VS-" + Math.floor(1000 + Math.random() * 9000);
-    } while (used[id]);
-    return id;
-  }
-
-  function confirmPayment() {
+  async function confirmPayment() {
     if (state.processing) return;
 
     if (!state.seats.length) {
@@ -820,28 +690,41 @@
     }
 
     state.processing = true;
-    var payButton = $("#confirm-pay-btn");
     var originalLabel = $("#pay-btn-label").textContent;
     $("#pay-btn-label").textContent = "Processing…";
-    payButton.disabled = true;
+    $$("[data-action='confirm-pay']").forEach(function (button) {
+      button.disabled = true;
+    });
 
-    window.setTimeout(function () {
-      var booking = createBooking();
-      state.processing = false;
+    try {
+      var data = await requestJSON("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bookingPayload())
+      });
+      var booking = data.booking;
+      if (!booking) throw new Error("The server did not return a booking.");
+
+      state.bookings.unshift(booking);
+      state.activePassId = booking.id;
       state.seats = [];
-      $("#pay-btn-label").textContent = originalLabel;
-      payButton.disabled = false;
+      state.seatDefaultsPending = true;
       renderTickets();
-      toast("Payment confirmed — pass " + booking.id + " is ready.", "success");
+      toast("Reservation " + booking.id + " confirmed.", "success");
       navigate("pass", booking.id);
-    }, 700);
+    } catch (error) {
+      toast(error.message || "Could not complete the booking.", "error");
+    } finally {
+      state.processing = false;
+      if (originalLabel) $("#pay-btn-label").textContent = originalLabel;
+      renderCheckout();
+    }
   }
 
   /* ---------- Digital pass ---------- */
   function resolvePassBooking(id) {
     if (id) {
-      var match = state.bookings.filter(function (booking) { return booking.id === id; })[0];
-      if (match) return match;
+      return state.bookings.filter(function (booking) { return booking.id === id; })[0] || null;
     }
     if (state.activePassId) {
       var active = state.bookings.filter(function (booking) { return booking.id === state.activePassId; })[0];
@@ -891,7 +774,7 @@
     var stubNote = $(".pass-stub-note");
     if (stubNote) {
       stubNote.textContent = cancelled
-        ? "This reservation was cancelled. Refund issued to the original payment method."
+        ? "This reservation was cancelled. Demo refund recorded for this booking."
         : "Doors open 20 min before showtime. Present QR at " + booking.hall.replace(/\s*\(.*?\)\s*/, "") + ".";
     }
 
@@ -1024,7 +907,7 @@
                   "</a>" +
                   '<button type="button" class="btn btn-danger-outline btn-sm" data-action="cancel-request">Cancel Reservation</button>' +
                 "</div>" +
-                '<span class="refund-note">100% instant refund up to 2h prior</span>' +
+                '<span class="refund-note">Demo cancellation records a full refund</span>' +
               "</div>" +
               '<div class="cancel-panel" hidden>' +
                 "<p>Release " + esc(seatText(booking.seats)) + " and refund " + money(booking.total) + "?</p>" +
@@ -1038,7 +921,7 @@
     }).join("");
   }
 
-  function handleTicketAction(event) {
+  async function handleTicketAction(event) {
     var card = event.target.closest("[data-booking-id]");
     if (!card) return;
     var id = card.getAttribute("data-booking-id");
@@ -1057,12 +940,32 @@
       return;
     }
 
-    if (event.target.closest('[data-action="confirm-cancel"]')) {
-      booking.status = "cancelled";
-      booking.refunded = booking.total;
-      saveBookings();
-      renderTickets();
-      toast("Reservation " + booking.id + " cancelled. " + money(booking.total) + " refunded.", "success");
+    var confirmButton = event.target.closest('[data-action="confirm-cancel"]');
+    if (confirmButton) {
+      if (confirmButton.disabled) return;
+      confirmButton.disabled = true;
+      confirmButton.textContent = "Cancelling…";
+      try {
+        var data = await requestJSON(
+          "/api/bookings/" + encodeURIComponent(id) + "/cancel",
+          { method: "POST" }
+        );
+        var updated = data.booking;
+        if (!updated) throw new Error("The server did not return the cancelled booking.");
+        state.bookings = state.bookings.map(function (item) {
+          return item.id === updated.id ? updated : item;
+        });
+        renderTickets();
+        toast(
+          "Reservation " + updated.id + " cancelled. " +
+            money(updated.refunded) + " refunded.",
+          "success"
+        );
+      } catch (error) {
+        toast(error.message || "Could not cancel the reservation.", "error");
+        confirmButton.disabled = false;
+        confirmButton.textContent = "Confirm Cancellation";
+      }
     }
   }
 
@@ -1132,6 +1035,32 @@
     }
   }
 
+  async function showTicketsView() {
+    try {
+      await refreshBookings();
+    } catch (error) {
+      toast(error.message, "error");
+    }
+    if (state.view === "tickets") renderTickets();
+  }
+
+  async function showPassView(id) {
+    var known = id && state.bookings.some(function (booking) {
+      return booking.id === id;
+    });
+    if (id && !known) {
+      try {
+        var data = await requestJSON(
+          "/api/bookings/" + encodeURIComponent(id)
+        );
+        if (data.booking) state.bookings.unshift(data.booking);
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    }
+    if (state.view === "pass") renderPass(id);
+  }
+
   function showView(view, param) {
     state.view = view;
 
@@ -1154,10 +1083,10 @@
 
     if (isFlow) configureTaskHeader(view);
 
-    if (view === "seats") renderSeatView();
+    if (view === "seats") loadSeatView();
     if (view === "checkout") renderCheckout();
-    if (view === "pass") renderPass(param);
-    if (view === "tickets") renderTickets();
+    if (view === "pass") showPassView(param);
+    if (view === "tickets") showTicketsView();
 
     document.title = VIEW_TITLES[view] || VIEW_TITLES.schedule;
     window.scrollTo(0, 0);
@@ -1177,7 +1106,7 @@
         state.dateIndex = Number(tab.getAttribute("data-date"));
         updateDateTabs();
         var modalDate = $("#modal-date-label");
-        if (modalDate) modalDate.textContent = DATES[state.dateIndex].short;
+        if (modalDate) modalDate.textContent = state.dates[state.dateIndex].short;
       });
     });
 
@@ -1210,13 +1139,13 @@
     $("#hero-card-open").addEventListener("click", function () { openModal(getFilm("dune-echoes")); });
     $("#hero-quick-seats").addEventListener("click", function (event) {
       event.preventDefault();
-      state.filmId = "dune-echoes";
-      state.showtime = "19:30";
-      state.tier = "vip";
-      state.seats = TIERS.vip.defaultSeats.slice();
-      navigate("seats");
+      beginSeatSelection("dune-echoes", "19:30");
     });
     $("#mobile-schedule-cta").addEventListener("click", function () {
+      if (!state.seats.length) {
+        state.seats = (state.tiers[state.tier].defaultSeats || []).slice();
+        state.seatDefaultsPending = true;
+      }
       navigate("seats");
     });
 
@@ -1298,7 +1227,7 @@
       });
     });
 
-    [["name", "#checkout-name"], ["email", "#checkout-email"], ["phone", "#checkout-phone"], ["password", "#checkout-password"]].forEach(function (pair) {
+    [["name", "#checkout-name"], ["email", "#checkout-email"], ["phone", "#checkout-phone"]].forEach(function (pair) {
       var input = $(pair[1]);
       if (!input) return;
       input.value = state.account[pair[0]];
@@ -1330,7 +1259,31 @@
   }
 
   /* ---------- Init ---------- */
-  function init() {
+  function showStartupError(error) {
+    toast(error.message || "Could not load the cinema programme.", "error");
+    ["carousel-now", "carousel-cult"].forEach(function (id) {
+      var carousel = document.getElementById(id);
+      if (!carousel) return;
+      carousel.innerHTML =
+        '<p class="carousel-empty">Could not load the programme. ' +
+          '<button type="button" class="btn btn-primary btn-sm" data-retry-data>Retry</button>' +
+        "</p>";
+    });
+    $$("[data-retry-data]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        window.location.reload();
+      });
+    });
+  }
+
+  async function init() {
+    try {
+      await loadInitialData();
+    } catch (error) {
+      showStartupError(error);
+      return;
+    }
+
     bindEvents();
     updateDateTabs();
     updateFormatTabs();
