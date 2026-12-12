@@ -91,6 +91,7 @@
     tier: "vip",
     seats: [],
     occupiedSeats: [],
+    seatAvailabilityReady: false,
     seatDefaultsPending: true,
     mode: "register",
     account: {
@@ -125,7 +126,8 @@
       !Array.isArray(catalog.films) ||
       !Array.isArray(catalog.dates) ||
       !catalog.tiers ||
-      !Array.isArray(catalog.discounts)
+      !Array.isArray(catalog.discounts) ||
+      !catalog.discounts.length
     ) {
       throw new Error("The catalogue response is incomplete.");
     }
@@ -230,6 +232,44 @@
     });
   }
 
+  function renderDateTabs() {
+    var tabs = $("#date-tabs");
+    tabs.innerHTML = state.dates.map(function (date, index) {
+      return (
+        '<button type="button" class="pill date-tab' +
+          (index === state.dateIndex ? " is-active" : "") +
+          '" data-date="' + index + '" role="tab" aria-selected="' +
+          (index === state.dateIndex ? "true" : "false") + '">' +
+          esc(date.short) +
+        "</button>"
+      );
+    }).join("");
+  }
+
+  function renderDiscountOptions() {
+    var container = $("#discount-options");
+    container.innerHTML = state.discounts.map(function (discount) {
+      var rate = Number(discount.rate);
+      var label = String(discount.label || "Discount");
+      var title = label.replace(/\s*\([^)]*\)\s*$/, "");
+      var percent = Math.round(rate * 100);
+      var subtitle = rate === 0
+        ? "Full fare • 0% off"
+        : percent + "% OFF • Demo rate";
+      var active = rate === state.discountRate;
+
+      return (
+        '<button type="button" class="option-card' +
+          (active ? " is-active" : "") +
+          '" data-discount="' + esc(rate) + '" data-label="' + esc(label) +
+          '" role="radio" aria-checked="' + (active ? "true" : "false") + '">' +
+          '<span class="option-title">' + esc(title) + "</span>" +
+          '<span class="option-sub">' + esc(subtitle) + "</span>" +
+        "</button>"
+      );
+    }).join("");
+  }
+
   function updateDateTabs() {
     $$(".date-tab").forEach(function (tab) {
       var active = Number(tab.getAttribute("data-date")) === state.dateIndex;
@@ -325,7 +365,9 @@
     state.filmId = film.id;
     state.showtime = showtime || film.times[0];
     state.tier = state.tiers.vip ? "vip" : Object.keys(state.tiers)[0];
-    state.seats = (state.tiers[state.tier].defaultSeats || []).slice();
+    state.seats = [];
+    state.occupiedSeats = [];
+    state.seatAvailabilityReady = false;
     state.seatDefaultsPending = true;
     navigate("seats");
   }
@@ -422,6 +464,14 @@
     var mobileTotal = $("#mobile-seats-total");
     if (mobileTitle) mobileTitle.textContent = count ? "Seats: " + seatCodesInline(state.seats) : "No seats selected";
     if (mobileTotal) mobileTotal.textContent = "Total: " + money(total) + " (incl. fee)";
+
+    var canContinue = count > 0 && state.seatAvailabilityReady;
+    ["#seats-continue", "#seats-continue-mobile"].forEach(function (selector) {
+      var button = $(selector);
+      if (!button) return;
+      button.disabled = !canContinue;
+      button.classList.toggle("is-disabled", !canContinue);
+    });
   }
 
   var seatRequestId = 0;
@@ -496,6 +546,7 @@
 
   async function loadSeatView() {
     var requestId = ++seatRequestId;
+    state.seatAvailabilityReady = false;
     renderSeatViewHeader();
 
     var grid = $("#seat-grid");
@@ -508,6 +559,7 @@
       if (requestId !== seatRequestId || state.view !== "seats") return;
       state.occupiedSeats = Array.isArray(data.occupied) ? data.occupied : [];
       applyDefaultSeats();
+      state.seatAvailabilityReady = true;
       renderSeatView();
     } catch (error) {
       if (requestId !== seatRequestId || state.view !== "seats") return;
@@ -529,7 +581,7 @@
     if (!state.tiers[tierKey]) return;
     if (state.tier !== tierKey) {
       state.tier = tierKey;
-      state.seats = (state.tiers[tierKey].defaultSeats || []).slice();
+      state.seats = [];
       state.seatDefaultsPending = true;
     }
     loadSeatView();
@@ -555,6 +607,11 @@
   }
 
   function goToCheckout() {
+    if (!state.seatAvailabilityReady) {
+      toast("Please wait for seat availability before continuing.", "error");
+      return;
+    }
+
     if (!state.seats.length) {
       toast("Choose at least one seat before continuing.", "error");
       var card = $(".summary-card");
@@ -620,8 +677,9 @@
     $("#glasses-price-label").textContent = state.glasses ? "+" + money(totals.count * state.glassesPrice) : "+0 EGP";
 
     $$("[data-action='confirm-pay']").forEach(function (button) {
-      button.disabled = !hasSeats || state.processing;
-      button.classList.toggle("is-disabled", !hasSeats);
+      var disabled = !hasSeats || state.processing || !state.seatAvailabilityReady;
+      button.disabled = disabled;
+      button.classList.toggle("is-disabled", disabled);
     });
 
     $$(".segment").forEach(function (segment) {
@@ -1143,7 +1201,9 @@
     });
     $("#mobile-schedule-cta").addEventListener("click", function () {
       if (!state.seats.length) {
-        state.seats = (state.tiers[state.tier].defaultSeats || []).slice();
+        state.seats = [];
+        state.occupiedSeats = [];
+        state.seatAvailabilityReady = false;
         state.seatDefaultsPending = true;
       }
       navigate("seats");
@@ -1284,6 +1344,8 @@
       return;
     }
 
+    renderDateTabs();
+    renderDiscountOptions();
     bindEvents();
     updateDateTabs();
     updateFormatTabs();

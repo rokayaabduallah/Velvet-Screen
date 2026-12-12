@@ -72,6 +72,38 @@ class FrontendContractTests(unittest.TestCase):
             with self.subTest(value=value):
                 self.assertNotIn(value, self.html)
 
+    def test_seat_checkout_waits_for_server_availability(self):
+        guard = re.search(
+            r"function goToCheckout\(\) \{(.*?)\n  \}", self.source, re.DOTALL
+        )
+        self.assertIsNotNone(guard)
+        self.assertIn("state.seatAvailabilityReady", guard.group(1))
+        self.assertRegex(
+            self.source,
+            r"state\.seatAvailabilityReady\s*=\s*true",
+        )
+        self.assertRegex(
+            self.source,
+            r"var canContinue\s*=\s*count\s*>\s*0\s*&&\s*state\.seatAvailabilityReady",
+        )
+        self.assertIn("button.disabled = !canContinue", self.source)
+
+    def test_date_tabs_are_rendered_from_catalogue(self):
+        self.assertIn('id="date-tabs"', self.html)
+        self.assertNotIn('class="pill date-tab', self.html)
+        self.assertRegex(
+            self.source,
+            r"(?s)function renderDateTabs\(\).*?state\.dates\.map",
+        )
+
+    def test_discount_options_are_rendered_from_catalogue(self):
+        self.assertIn('id="discount-options"', self.html)
+        self.assertNotIn("data-discount=", self.html)
+        self.assertRegex(
+            self.source,
+            r"(?s)function renderDiscountOptions\(\).*?state\.discounts\.map",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

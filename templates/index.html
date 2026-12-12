@@ -113,11 +113,7 @@
         <!-- Dates + formats -->
         <div class="filter-bar">
           <div class="container filter-inner">
-            <div class="tab-row no-scrollbar" role="tablist" aria-label="Screening dates">
-              <button type="button" class="pill date-tab is-active" data-date="0" role="tab" aria-selected="true">THU DEC 10</button>
-              <button type="button" class="pill date-tab" data-date="1" role="tab" aria-selected="false">FRI DEC 11</button>
-              <button type="button" class="pill date-tab" data-date="2" role="tab" aria-selected="false">SAT DEC 12</button>
-              <button type="button" class="pill date-tab" data-date="3" role="tab" aria-selected="false">SUN DEC 13</button>
+            <div class="tab-row no-scrollbar" id="date-tabs" role="tablist" aria-label="Screening dates">
             </div>
 
             <div class="tab-row format-row no-scrollbar" aria-label="Format filter">
@@ -347,20 +343,7 @@
 
                 <div>
                   <span class="section-label">TICKET DISCOUNT TIER (ID VERIFIED AT GATE)</span>
-                  <div class="discount-grid" role="radiogroup" aria-label="Ticket discount" style="margin-top: 10px;">
-                    <button type="button" class="option-card" data-discount="0" data-label="Standard (0%)" role="radio" aria-checked="false">
-                      <span class="option-title">Standard Adult</span>
-                      <span class="option-sub">Full fare • 0% off</span>
-                    </button>
-                    <button type="button" class="option-card is-active" data-discount="0.2" data-label="Student (-20%)" role="radio" aria-checked="true">
-                      <span class="option-title">Student Discount</span>
-                      <span class="option-sub">20% OFF • University ID</span>
-                    </button>
-                    <button type="button" class="option-card" data-discount="0.3" data-label="Child (-30%)" role="radio" aria-checked="false">
-                      <span class="option-title">Kids (Under 12)</span>
-                      <span class="option-sub">30% OFF • Family rate</span>
-                    </button>
-                  </div>
+                  <div class="discount-grid" id="discount-options" role="radiogroup" aria-label="Ticket discount" style="margin-top: 10px;"></div>
                 </div>
 
                 <div class="addon-row">
