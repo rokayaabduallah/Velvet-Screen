@@ -8,8 +8,7 @@ from unittest.mock import patch
 
 from app import create_app
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-SOURCE_DATA_DIR = PROJECT_ROOT / "data"
+FIXTURE_DATA_DIR = Path(__file__).resolve().parent / "fixtures"
 
 
 class BookingApiTests(unittest.TestCase):
@@ -17,8 +16,8 @@ class BookingApiTests(unittest.TestCase):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp_dir.cleanup)
         self.data_dir = Path(self.temp_dir.name)
-        shutil.copyfile(SOURCE_DATA_DIR / "catalog.json", self.data_dir / "catalog.json")
-        shutil.copyfile(SOURCE_DATA_DIR / "bookings.json", self.data_dir / "bookings.json")
+        shutil.copyfile(FIXTURE_DATA_DIR / "catalog.json", self.data_dir / "catalog.json")
+        shutil.copyfile(FIXTURE_DATA_DIR / "bookings.json", self.data_dir / "bookings.json")
         self.app = create_app(data_dir=self.data_dir)
         self.app.config.update(TESTING=True)
         self.client = self.app.test_client()

@@ -32,6 +32,30 @@ class FlaskShellTests(unittest.TestCase):
                 finally:
                     response.close()
 
+    def test_unexpected_api_exception_returns_logged_json_error(self):
+        def fail():
+            raise RuntimeError("sensitive implementation detail")
+
+        self.app.add_url_rule(
+            "/api/test-unexpected-error",
+            endpoint="test_unexpected_api_error",
+            view_func=fail,
+        )
+
+        with self.assertLogs(self.app.logger.name, level="ERROR") as captured:
+            response = self.client.get("/api/test-unexpected-error")
+        try:
+            self.assertEqual(response.status_code, 500)
+            self.assertEqual(response.content_type, "application/json")
+            self.assertEqual(
+                response.get_json(), {"error": "Internal server error."}
+            )
+            self.assertNotIn("sensitive implementation detail", response.get_data(as_text=True))
+        finally:
+            response.close()
+
+        self.assertIn("sensitive implementation detail", "\n".join(captured.output))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -50,8 +50,9 @@ With the virtual environment active:
 python -m unittest discover -s tests -v
 ```
 
-The tests use temporary copies of the data files, so they do not change the
-demo bookings in `data/`.
+The tests use canonical seed files from `tests/fixtures/` and temporary data
+directories. They do not change the live demo files in `data/`, and continue
+to pass after you add bookings or edit the demo catalogue.
 
 ## Data files
 

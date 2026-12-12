@@ -2,6 +2,7 @@ from pathlib import Path
 from typing import Optional
 
 from flask import Flask, jsonify, render_template, request
+from werkzeug.exceptions import HTTPException
 
 from booking_service import BookingError, BookingService
 from json_store import JsonDataError, JsonStore
@@ -70,6 +71,19 @@ def create_app(data_dir: Optional[Path] = None) -> Flask:
     @app.errorhandler(JsonDataError)
     def handle_json_data_error(error):
         return jsonify({"error": str(error)}), 500
+
+    @app.errorhandler(Exception)
+    def handle_unexpected_error(error):
+        if isinstance(error, HTTPException):
+            return error.get_response()
+
+        app.logger.error(
+            "Unhandled request error",
+            exc_info=(type(error), error, error.__traceback__),
+        )
+        if request.path.startswith("/api/"):
+            return jsonify({"error": "Internal server error."}), 500
+        return "Internal server error.", 500
 
     return app
 
