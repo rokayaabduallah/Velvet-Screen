@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1019"/>
+      <stop offset="1" stop-color="#020306"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#000000" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.97"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+
+  <rect width="800" height="1200" fill="url(#bg)"/>
+
+  <circle cx="565" cy="280" r="170" fill="#dfe9f5" opacity="0.08" filter="url(#soft)"/>
+  <ellipse cx="565" cy="300" rx="178" ry="96" fill="none" stroke="#9fb6d1" stroke-width="3" opacity="0.38"/>
+  <path d="M470 300 C 500 225, 530 300, 565 245 C 600 300, 630 225, 660 300 C 625 295, 610 320, 565 340 C 520 320, 505 295, 470 300 Z" fill="#dfe9f5" opacity="0.5"/>
+  <g fill="#04060a">
+    <rect x="35" y="710" width="75" height="220"/>
+    <rect x="125" y="650" width="58" height="280"/>
+    <rect x="198" y="735" width="88" height="195"/>
+    <rect x="300" y="675" width="65" height="255"/>
+    <path d="M380 930 L380 700 Q410 650 440 700 L440 930 Z"/>
+    <rect x="458" y="660" width="70" height="270"/>
+    <rect x="542" y="725" width="82" height="205"/>
+    <rect x="638" y="645" width="55" height="285"/>
+    <rect x="708" y="710" width="60" height="220"/>
+  </g>
+  <g stroke="#5f7896" stroke-width="1" opacity="0.3">
+    <path d="M80 120 L50 300 M180 80 L150 260 M280 140 L250 320 M380 100 L350 280 M480 150 L450 330 M580 110 L550 290 M680 160 L650 340 M760 120 L730 300"/>
+  </g>
+  <g fill="#0b0f16">
+    <path d="M245 640 C 215 600, 175 590, 145 620 C 185 625, 205 640, 225 670 C 235 650, 245 645, 255 670 C 265 645, 275 650, 285 670 C 305 640, 325 625, 365 620 C 335 590, 295 600, 265 640 Z"/>
+    <path d="M245 640 L265 640 L255 690 Z"/>
+  </g>
+
+  <rect width="800" height="1200" fill="url(#fade)"/>
+  <rect width="800" height="1200" filter="url(#grain)" opacity="0.055"/>
+
+  <text x="400" y="78" text-anchor="middle" fill="#ffffff" opacity="0.62"
+        font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="7">VELVET SCREEN</text>
+
+  <rect x="330" y="910" width="140" height="2" fill="#9fb6d1" opacity="0.8"/>
+  <text x="400" y="960" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="bold" letter-spacing="2">THE DARK KNIGHT</text>
+  <text x="400" y="1020" text-anchor="middle" fill="#9fb6d1"
+        font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="5">WHY SO SERIOUS?</text>
+  <text x="400" y="1066" text-anchor="middle" fill="#ffffff" opacity="0.62"
+        font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="2">A FILM BY CHRISTOPHER NOLAN</text>
+  <text x="400" y="1146" text-anchor="middle" fill="#ffffff" opacity="0.42"
+        font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="4">NOW SHOWING · 35MM · HALL 1</text>
+
+  <rect x="28" y="28" width="744" height="1144" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+</svg>

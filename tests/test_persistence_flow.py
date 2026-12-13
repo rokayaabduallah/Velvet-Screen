@@ -25,7 +25,7 @@ class PersistenceFlowTests(unittest.TestCase):
 
     def _payload(self):
         return {
-            "filmId": "dune-echoes",
+            "filmId": "dune-part-three",
             "date": "Thu Dec 10",
             "time": "16:30",
             "tier": "vip",
@@ -72,7 +72,7 @@ class PersistenceFlowTests(unittest.TestCase):
         response = second_client.get(
             "/api/seat-availability",
             query_string={
-                "filmId": "dune-echoes",
+                "filmId": "dune-part-three",
                 "date": "Thu Dec 10",
                 "time": "16:30",
                 "tier": "vip",
@@ -110,7 +110,7 @@ class PersistenceFlowTests(unittest.TestCase):
         response = third_client.get(
             "/api/seat-availability",
             query_string={
-                "filmId": "dune-echoes",
+                "filmId": "dune-part-three",
                 "date": "Thu Dec 10",
                 "time": "16:30",
                 "tier": "vip",

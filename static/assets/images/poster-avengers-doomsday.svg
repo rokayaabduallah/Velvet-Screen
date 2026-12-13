@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071b1d"/>
+      <stop offset="1" stop-color="#030706"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#000000" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.97"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+
+  <rect width="800" height="1200" fill="url(#bg)"/>
+
+  <circle cx="400" cy="290" r="220" fill="#1f6f5c" opacity="0.22" filter="url(#soft)"/>
+  <path d="M0 0 L800 0 L800 540 L650 445 L545 575 L410 455 L275 575 L155 445 L0 540 Z" fill="#0b2a2b" opacity="0.68"/>
+  <circle cx="400" cy="290" r="112" fill="#071312" stroke="#8fe0c0" stroke-width="4" opacity="0.9"/>
+  <path d="M334 272 Q362 250 390 272 L379 303 Q358 291 342 303 Z" fill="#8fe0c0" opacity="0.85"/>
+  <path d="M466 272 Q438 250 410 272 L421 303 Q442 291 458 303 Z" fill="#8fe0c0" opacity="0.85"/>
+  <path d="M385 330 L415 330 L405 365 L395 365 Z" fill="#8fe0c0" opacity="0.55"/>
+  <g fill="#08100f" opacity="0.95">
+    <path d="M120 900 L120 780 Q138 730 160 780 L160 900 Z"/>
+    <path d="M218 900 L218 760 Q238 705 260 760 L260 900 Z"/>
+    <path d="M316 900 L316 790 Q334 740 356 790 L356 900 Z"/>
+    <path d="M444 900 L444 790 Q462 740 484 790 L484 900 Z"/>
+    <path d="M542 900 L542 760 Q562 705 584 760 L584 900 Z"/>
+    <path d="M640 900 L640 780 Q658 730 680 780 L680 900 Z"/>
+  </g>
+  <g fill="#9be3c8" opacity="0.5">
+    <circle cx="160" cy="705" r="15"/><circle cx="260" cy="680" r="15"/>
+    <circle cx="356" cy="715" r="15"/><circle cx="484" cy="715" r="15"/>
+    <circle cx="584" cy="680" r="15"/><circle cx="680" cy="705" r="15"/>
+  </g>
+
+  <rect width="800" height="1200" fill="url(#fade)"/>
+  <rect width="800" height="1200" filter="url(#grain)" opacity="0.055"/>
+
+  <text x="400" y="78" text-anchor="middle" fill="#ffffff" opacity="0.62"
+        font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="7">VELVET SCREEN</text>
+
+  <rect x="330" y="872" width="140" height="2" fill="#8fe0c0" opacity="0.8"/>
+  <text x="400" y="925" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="bold" letter-spacing="2">AVENGERS:</text>
+<text x="400" y="1002" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="bold" letter-spacing="2">DOOMSDAY</text>
+  <text x="400" y="1060" text-anchor="middle" fill="#8fe0c0"
+        font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="5">WORLDS WILL COLLIDE</text>
+  <text x="400" y="1102" text-anchor="middle" fill="#ffffff" opacity="0.62"
+        font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="2">A FILM BY ANTHONY &amp; JOE RUSSO</text>
+  <text x="400" y="1146" text-anchor="middle" fill="#ffffff" opacity="0.42"
+        font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="4">NOW SHOWING · 35MM · HALL 1</text>
+
+  <rect x="28" y="28" width="744" height="1144" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+</svg>

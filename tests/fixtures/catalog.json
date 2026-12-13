@@ -19,166 +19,233 @@
   ],
   "films": [
     {
-      "id": "dune-echoes",
+      "id": "dune-part-three",
       "row": "now",
-      "title": "Dune: Echoes",
+      "title": "Dune: Part Three",
       "director": "Denis Villeneuve",
-      "runtime": "155 MIN",
+      "runtime": "165 MIN",
+      "rating": "9.0",
+      "format": "IMAX",
+      "hall": "Hall 2",
+      "price": 210,
+      "poster": "/static/assets/images/poster-dune-part-three.svg",
+      "times": [
+        "16:30",
+        "19:30",
+        "22:15"
+      ],
+      "desc": "Paul Atreides faces the final chapter of his desert prophecy as the Fremen carry their war across Arrakis."
+    },
+    {
+      "id": "avengers-doomsday",
+      "row": "now",
+      "title": "Avengers: Doomsday",
+      "director": "Anthony Russo & Joe Russo",
+      "runtime": "180 MIN",
+      "rating": "8.8",
+      "format": "35MM",
+      "hall": "Hall 1",
+      "price": 170,
+      "poster": "/static/assets/images/poster-avengers-doomsday.svg",
+      "times": [
+        "17:15",
+        "20:00",
+        "22:45"
+      ],
+      "desc": "Earth's mightiest heroes assemble once more when Doctor Doom threatens to rewrite reality itself."
+    },
+    {
+      "id": "the-odyssey",
+      "row": "now",
+      "title": "The Odyssey",
+      "director": "Christopher Nolan",
+      "runtime": "150 MIN",
       "rating": "9.1",
       "format": "IMAX",
       "hall": "Hall 2",
       "price": 210,
-      "poster": "/static/assets/images/poster-dune-echoes.jpeg",
-      "times": ["16:30", "19:30", "22:15"],
-      "desc": "An exiled navigator journeys across the glowing amber dunes of the southern hemisphere to uncover an ancient acoustic vault before the twin suns eclipse."
+      "poster": "/static/assets/images/poster-the-odyssey.svg",
+      "times": [
+        "18:00",
+        "21:15"
+      ],
+      "desc": "Christopher Nolan's epic adaptation follows Odysseus on his perilous voyage home from the Trojan War, facing gods, monsters, and fate."
     },
     {
-      "id": "velvet-noir",
+      "id": "spider-man-brand-new-day",
       "row": "now",
-      "title": "Velvet Noir",
-      "director": "Park Chan-wook",
-      "runtime": "114 MIN",
-      "rating": "8.7",
+      "title": "Spider-Man: Brand New Day",
+      "director": "Destin Daniel Cretton",
+      "runtime": "130 MIN",
+      "rating": "8.5",
       "format": "35MM",
       "hall": "Hall 1",
       "price": 170,
-      "poster": "/static/assets/images/poster-velvet-noir.jpg",
-      "times": ["17:15", "20:00", "22:45"],
-      "desc": "Under neon-drenched rain in downtown Seoul, a jazz club archivist uncovers a reel of missing 35mm film that implicates the city's most powerful patron."
+      "poster": "/static/assets/images/poster-spider-man-brand-new-day.svg",
+      "times": [
+        "17:15",
+        "19:30",
+        "22:00"
+      ],
+      "desc": "Peter Parker begins again in a city that has forgotten him, until a new threat forces him back into the mask."
     },
     {
-      "id": "neon-drift",
+      "id": "hadoota",
       "row": "now",
-      "title": "Neon Drift: Tokyo",
-      "director": "Joseph Kosinski",
-      "runtime": "128 MIN",
-      "rating": "8.4",
-      "format": "IMAX",
-      "hall": "Hall 2",
-      "price": 210,
-      "poster": "/static/assets/images/poster-neon-drift.jpg",
-      "times": ["18:00", "21:15"],
-      "desc": "An underground street racer takes one final midnight run through Tokyo's subterranean expressways in a prototype electric coupe."
-    },
-    {
-      "id": "past-lives",
-      "row": "now",
-      "title": "Past Lives",
-      "director": "Celine Song",
-      "runtime": "106 MIN",
-      "rating": "8.9",
-      "format": "35MM",
-      "hall": "Hall 1",
-      "price": 170,
-      "poster": "/static/assets/images/poster-past-lives.png",
-      "times": ["17:15", "19:30", "22:00"],
-      "desc": "Screened from a newly struck 35mm archival print. Nora and Hae Sung, two deeply connected childhood sweethearts, reunite in New York for one fateful week."
-    },
-    {
-      "id": "golden-heist",
-      "row": "now",
-      "title": "The Golden Heist",
-      "director": "Steven Soderbergh",
+      "title": "Hadoota",
+      "director": "Mazen Ashraf",
       "runtime": "122 MIN",
       "rating": "8.2",
       "format": "STD",
       "hall": "Hall 4",
       "price": 150,
-      "poster": "/static/assets/images/poster-golden-heist.jpg",
-      "times": ["16:45", "19:15", "21:45"],
-      "desc": "Set along the 1966 French Riviera, three retired jewel thieves stage one last sunlit caper during the Monte Carlo Grand Prix."
+      "poster": "/static/assets/images/poster-hadoota.svg",
+      "times": [
+        "16:45",
+        "19:15",
+        "21:45"
+      ],
+      "desc": "An Egyptian storytelling fantasy that weaves folklore, family, and a little bit of magic into one big-screen tale."
     },
     {
-      "id": "solaris",
+      "id": "sons-of-rizk-3",
       "row": "now",
-      "title": "Solaris: Restored",
-      "director": "Andrei Tarkovsky",
+      "title": "Sons of Rizk 3",
+      "director": "Tarek Al-Aryan",
       "runtime": "167 MIN",
       "rating": "9.0",
       "format": "IMAX",
       "hall": "Hall 2",
       "price": 210,
-      "poster": "/static/assets/images/poster-solaris.jpg",
-      "times": ["15:30", "20:15"],
-      "desc": "4K laser restoration presented in our large-format IMAX auditorium with uncompressed 12-channel sound."
+      "poster": "/static/assets/images/poster-sons-of-rizk-3.svg",
+      "times": [
+        "15:30",
+        "20:15"
+      ],
+      "desc": "The Rizk brothers return for another high-stakes caper as old enemies and new betrayals close in."
     },
     {
-      "id": "abyssal",
+      "id": "interstellar",
       "row": "cult",
-      "title": "Abyssal Horizon",
-      "director": "James Cameron",
-      "runtime": "134 MIN",
-      "rating": "8.5",
+      "title": "Interstellar",
+      "director": "Christopher Nolan",
+      "runtime": "169 MIN",
+      "rating": "8.7",
       "format": "IMAX",
       "hall": "Hall 3",
       "price": 210,
-      "poster": "/static/assets/images/poster-abyssal.jpg",
-      "times": ["18:30", "21:30"],
-      "desc": "A deep-sea research crew descends into an uncharted bioluminescent trench and discovers a submerged civilization pulsing with emerald light."
+      "poster": "/static/assets/images/poster-interstellar.svg",
+      "times": [
+        "18:30",
+        "21:30"
+      ],
+      "desc": "With Earth dying, a former NASA pilot leads a mission through a wormhole to find humanity a new home."
     },
     {
-      "id": "crimson-opera",
+      "id": "the-dark-knight",
       "row": "cult",
-      "title": "The Crimson Opera",
-      "director": "Luca Guadagnino",
-      "runtime": "142 MIN",
-      "rating": "8.8",
+      "title": "The Dark Knight",
+      "director": "Christopher Nolan",
+      "runtime": "152 MIN",
+      "rating": "9.0",
       "format": "35MM",
       "hall": "Hall 1",
       "price": 185,
-      "poster": "/static/assets/images/poster-crimson-opera.jpg",
-      "times": ["19:00", "22:15"],
-      "desc": "Inside a candlelit Milanese opera house, a young soprano discovers that the theatre's cursed final act was written for her voice."
+      "poster": "/static/assets/images/poster-the-dark-knight.svg",
+      "times": [
+        "19:00",
+        "22:15"
+      ],
+      "desc": "Batman faces the Joker, a criminal mastermind determined to plunge Gotham into chaos."
     },
     {
-      "id": "kyoto",
+      "id": "asad",
       "row": "cult",
-      "title": "Midnight in Kyoto",
-      "director": "Kenji Sato",
+      "title": "Asad",
+      "director": "Mohamed Diab, Ahmed Issa & Sandy Halim",
       "runtime": "118 MIN",
       "rating": "8.6",
       "format": "STD",
       "hall": "Hall 4",
       "price": 150,
-      "poster": "/static/assets/images/poster-midnight-kyoto.jpg",
-      "times": ["18:15", "21:15"],
-      "desc": "Japanese with English subtitles. A jazz vinyl collector traces a missing 1968 pressing through rain-soaked Gion."
+      "poster": "/static/assets/images/poster-asad.svg",
+      "times": [
+        "18:15",
+        "21:15"
+      ],
+      "desc": "A sweeping Egyptian drama about pride, survival, and the ties that bind a family together."
     },
     {
-      "id": "brutalist",
+      "id": "obsession",
       "row": "cult",
-      "title": "The Brutalist",
-      "director": "Brady Corbet",
-      "runtime": "215 MIN",
-      "rating": "8.9",
+      "title": "Obsession",
+      "director": "Curry Barker",
+      "runtime": "108 MIN",
+      "rating": "8.0",
       "format": "35MM",
       "hall": "Hall 3",
       "price": 185,
-      "poster": "/static/assets/images/poster-brutalist.png",
-      "times": ["14:30", "19:00"],
-      "desc": "Includes a 15-minute intermission. Visionary architect Laszlo Toth rebuilds his life and legacy in postwar America."
+      "poster": "/static/assets/images/poster-obsession.svg",
+      "times": [
+        "14:30",
+        "19:00"
+      ],
+      "desc": "A lonely man's fixation on a mysterious woman spirals into a surreal nightmare in this psychological horror."
     }
   ],
   "tiers": {
     "std": {
       "label": "Standard",
       "price": 180,
-      "rows": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "rows": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
       "cols": 10,
       "aisle": 6,
-      "occupied": ["C4", "C5", "D5", "D6", "E5", "E6", "F4", "F5"],
-      "defaultSeats": ["F7", "F8"],
+      "occupied": [
+        "C4",
+        "C5",
+        "D5",
+        "D6",
+        "E5",
+        "E6",
+        "F4",
+        "F5"
+      ],
+      "defaultSeats": [
+        "F7",
+        "F8"
+      ],
       "hallLabel": "STANDARD AUDITORIUM — 80 SEATS",
       "legend": "Available (180 EGP)"
     },
     "vip": {
       "label": "VIP",
       "price": 350,
-      "rows": ["A", "B", "C", "D"],
+      "rows": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
       "cols": 6,
       "aisle": 4,
-      "occupied": ["B2", "C3", "C4"],
-      "defaultSeats": ["B3", "B4"],
+      "occupied": [
+        "B2",
+        "C3",
+        "C4"
+      ],
+      "defaultSeats": [
+        "B3",
+        "B4"
+      ],
       "hallLabel": "VIP BOUTIQUE HALL — 24 LUXURY RECLINERS",
       "legend": "Available (350 EGP)"
     }

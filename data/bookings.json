@@ -3,7 +3,7 @@
     "id": "VS-8492",
     "filmId": "dune-part-three",
     "title": "Dune: Part Three",
-    "poster": "/static/assets/images/poster-dune-part-three.jpeg",
+    "poster": "/static/assets/images/poster-dune-part-three.svg",
     "format": "IMAX",
     "date": "Thu Dec 10",
     "dateShort": "THU DEC 10",
@@ -11,7 +11,10 @@
     "hall": "Hall 2 (VIP)",
     "tier": "vip",
     "tierLabel": "VIP",
-    "seats": ["B3", "B4"],
+    "seats": [
+      "B3",
+      "B4"
+    ],
     "total": 655,
     "discountLabel": "Student (-20%)",
     "glasses": true,
@@ -27,7 +30,7 @@
     "id": "VS-8310",
     "filmId": "avengers-doomsday",
     "title": "Avengers: Doomsday",
-    "poster": "/static/assets/images/poster-avengers-doomsday.jpeg",
+    "poster": "/static/assets/images/poster-avengers-doomsday.svg",
     "format": "35MM",
     "date": "Sat Dec 12",
     "dateShort": "SAT DEC 12",
@@ -35,7 +38,9 @@
     "hall": "Hall 1",
     "tier": "std",
     "tierLabel": "Standard",
-    "seats": ["D2"],
+    "seats": [
+      "D2"
+    ],
     "total": 180,
     "discountLabel": "Standard (0%)",
     "glasses": false,
@@ -51,7 +56,7 @@
     "id": "VS-8104",
     "filmId": "the-odyssey",
     "title": "The Odyssey",
-    "poster": "/static/assets/images/poster-the-odyssey.jpg",
+    "poster": "/static/assets/images/poster-the-odyssey.svg",
     "format": "IMAX",
     "date": "Dec 04",
     "dateShort": "DEC 04",
@@ -59,7 +64,9 @@
     "hall": "Hall 2",
     "tier": "std",
     "tierLabel": "Standard",
-    "seats": ["D5"],
+    "seats": [
+      "D5"
+    ],
     "total": 210,
     "discountLabel": "Standard (0%)",
     "glasses": false,

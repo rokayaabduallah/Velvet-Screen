@@ -91,7 +91,7 @@
               </p>
               <div class="hero-actions">
                 <button type="button" class="btn btn-primary btn-lg" id="hero-explore">
-                  Explore Dune: Echoes
+                  Explore Dune: Part Three
                   <span class="icon" aria-hidden="true">arrow_forward</span>
                 </button>
                 <a href="#/seats" class="btn btn-outline btn-lg" id="hero-quick-seats">Quick Seat Map</a>
@@ -99,10 +99,10 @@
             </div>
 
             <aside class="hero-card" aria-label="Next showtime">
-              <img class="hero-card-poster" src="{{ url_for('static', filename='assets/images/poster-dune-echoes.jpeg') }}" alt="Dune: Echoes poster">
+              <img class="hero-card-poster" src="{{ url_for('static', filename='assets/images/poster-dune-part-three.svg') }}" alt="Dune: Part Three poster">
               <div class="hero-card-body">
                 <span class="eyebrow text-accent">NEXT SHOWTIME</span>
-                <p class="hero-card-title">Dune: Echoes</p>
+                <p class="hero-card-title">Dune: Part Three</p>
                 <p class="hero-card-meta">19:30 • IMAX • 210 EGP</p>
                 <button type="button" class="link-inline" id="hero-card-open">View details &amp; times →</button>
               </div>
@@ -184,7 +184,7 @@
         <!-- Mobile reserve bar -->
         <div class="mobile-bar">
           <div class="mobile-bar-info">
-            <p class="mobile-bar-title" id="mobile-film-title">Dune: Echoes</p>
+            <p class="mobile-bar-title" id="mobile-film-title">Dune: Part Three</p>
             <p class="mobile-bar-meta" id="mobile-film-meta">THU DEC 10 • 19:30</p>
           </div>
           <button type="button" class="btn btn-primary" id="mobile-schedule-cta">
@@ -201,7 +201,7 @@
         <div class="screening-bar">
           <div class="container screening-inner">
             <div class="screening-title">
-              <h1 class="display-md" id="seat-film-title">Dune: Echoes</h1>
+              <h1 class="display-md" id="seat-film-title">Dune: Part Three</h1>
               <span class="screening-meta" id="seat-film-meta">THU DEC 10 • 19:30 • HALL 2</span>
             </div>
             <div class="tier-toggle" role="group" aria-label="Hall experience">
@@ -419,9 +419,9 @@
                 <span class="eyebrow text-accent">RESERVATION SUMMARY</span>
 
                 <div class="summary-poster">
-                  <img id="checkout-poster" src="{{ url_for('static', filename='assets/images/poster-dune-echoes.jpeg') }}" alt="Dune: Echoes poster">
+                  <img id="checkout-poster" src="{{ url_for('static', filename='assets/images/poster-dune-part-three.svg') }}" alt="Dune: Part Three poster">
                   <div>
-                    <p class="summary-poster-title" id="checkout-film-title">Dune: Echoes</p>
+                    <p class="summary-poster-title" id="checkout-film-title">Dune: Part Three</p>
                     <p class="summary-poster-meta" id="checkout-film-meta">THU DEC 10 • 19:30</p>
                     <p class="summary-poster-meta" id="checkout-hall-line">VIP HALL 2</p>
                     <p class="summary-poster-meta" id="checkout-seats-line">ROW B, SEATS 3 &amp; 4</p>
@@ -482,14 +482,14 @@
           <div class="pass-card" id="pass-content">
             <div class="pass-main">
               <div class="pass-top">
-                <img class="pass-poster" id="pass-poster" src="{{ url_for('static', filename='assets/images/poster-dune-echoes.jpeg') }}" alt="Film poster">
+                <img class="pass-poster" id="pass-poster" src="{{ url_for('static', filename='assets/images/poster-dune-part-three.svg') }}" alt="Film poster">
                 <div class="pass-title-wrap">
                   <div class="pass-badges" id="pass-badges">
                     <span class="badge badge-success" id="pass-status-badge">CONFIRMED</span>
                     <span class="badge badge-accent" id="pass-tier-badge">VIP LOUNGE</span>
                   </div>
-                  <h1 class="pass-title" id="pass-title">Dune: Echoes</h1>
-                  <p class="pass-meta" id="pass-meta">IMAX 3D • HALL 2 (VIP) • 155 MIN</p>
+                  <h1 class="pass-title" id="pass-title">Dune: Part Three</h1>
+                  <p class="pass-meta" id="pass-meta">IMAX 3D • HALL 2 (VIP) • 165 MIN</p>
                 </div>
               </div>
 
@@ -584,14 +584,14 @@
   <div class="modal" id="film-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-poster">
-        <img id="modal-poster" src="{{ url_for('static', filename='assets/images/poster-dune-echoes.jpeg') }}" alt="Movie poster">
+        <img id="modal-poster" src="{{ url_for('static', filename='assets/images/poster-dune-part-three.svg') }}" alt="Movie poster">
       </div>
       <div class="modal-body">
         <div>
           <div class="modal-top">
             <div class="modal-badges">
               <span class="badge badge-accent" id="modal-format-badge">IMAX</span>
-              <span class="badge badge-gold" id="modal-meta-badge">★ 9.1 • 155 MIN</span>
+              <span class="badge badge-gold" id="modal-meta-badge">★ 9.0 • 165 MIN</span>
             </div>
             <button type="button" class="btn-icon" id="modal-close" aria-label="Close movie details">
               <span class="icon" aria-hidden="true">close</span>
@@ -599,11 +599,11 @@
           </div>
 
           <div class="modal-fields">
-            <h2 class="display-md" id="modal-title">Dune: Echoes</h2>
+            <h2 class="display-md" id="modal-title">Dune: Part Three</h2>
             <p class="modal-director" id="modal-director">DIR. DENIS VILLENEUVE • HALL 2</p>
             <p class="modal-desc" id="modal-desc">
-              An exiled navigator journeys across the glowing amber dunes of the southern hemisphere
-              to uncover an ancient acoustic vault before the twin suns eclipse.
+              Paul Atreides faces the final chapter of his desert prophecy as the Fremen carry
+              their war across Arrakis.
             </p>
           </div>
 

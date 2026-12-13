@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071b25"/>
+      <stop offset="1" stop-color="#020608"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#000000" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.97"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+
+  <rect width="800" height="1200" fill="url(#bg)"/>
+
+  <circle cx="620" cy="285" r="190" fill="#d9b45b" opacity="0.12" filter="url(#soft)"/>
+  <circle cx="620" cy="285" r="96" fill="none" stroke="#d9b45b" stroke-width="8" opacity="0.65"/>
+  <circle cx="620" cy="285" r="46" fill="#d9b45b" opacity="0.82"/>
+  <circle cx="620" cy="285" r="18" fill="#071b25"/>
+  <path d="M0 720 Q100 655 200 720 T400 720 T600 720 T800 720 L800 930 L0 930 Z" fill="#0a2b3a" opacity="0.9"/>
+  <path d="M0 790 Q120 735 240 790 T480 790 T720 790 T800 790 L800 930 L0 930 Z" fill="#04131b"/>
+  <g>
+    <path d="M245 710 L425 710 L392 748 L272 748 Z" fill="#160f08"/>
+    <rect x="330" y="520" width="7" height="200" fill="#160f08"/>
+    <path d="M337 540 L427 600 L337 660 Z" fill="#d9b45b" opacity="0.55"/>
+    <path d="M323 560 L260 610 L323 640 Z" fill="#d9b45b" opacity="0.32"/>
+  </g>
+  <path d="M90 190 L150 315 L110 300 L175 425" stroke="#e9c46a" stroke-width="3" fill="none" opacity="0.45"/>
+  <path d="M700 470 L760 500 L720 520 L770 555" stroke="#e9c46a" stroke-width="2" fill="none" opacity="0.3"/>
+
+  <rect width="800" height="1200" fill="url(#fade)"/>
+  <rect width="800" height="1200" filter="url(#grain)" opacity="0.055"/>
+
+  <text x="400" y="78" text-anchor="middle" fill="#ffffff" opacity="0.62"
+        font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="7">VELVET SCREEN</text>
+
+  <rect x="330" y="910" width="140" height="2" fill="#e9c46a" opacity="0.8"/>
+  <text x="400" y="960" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="bold" letter-spacing="2">THE ODYSSEY</text>
+  <text x="400" y="1020" text-anchor="middle" fill="#e9c46a"
+        font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="5">THE LONG WAY HOME</text>
+  <text x="400" y="1066" text-anchor="middle" fill="#ffffff" opacity="0.62"
+        font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="2">A FILM BY CHRISTOPHER NOLAN</text>
+  <text x="400" y="1146" text-anchor="middle" fill="#ffffff" opacity="0.42"
+        font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="4">NOW SHOWING · IMAX · HALL 2</text>
+
+  <rect x="28" y="28" width="744" height="1144" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+</svg>

@@ -30,16 +30,16 @@ class JsonStoreTests(unittest.TestCase):
         self.assertEqual(
             [film["id"] for film in catalog["films"]],
             [
-                "dune-echoes",
-                "velvet-noir",
-                "neon-drift",
-                "past-lives",
-                "golden-heist",
-                "solaris",
-                "abyssal",
-                "crimson-opera",
-                "kyoto",
-                "brutalist",
+                "dune-part-three",
+                "avengers-doomsday",
+                "the-odyssey",
+                "spider-man-brand-new-day",
+                "hadoota",
+                "sons-of-rizk-3",
+                "interstellar",
+                "the-dark-knight",
+                "asad",
+                "obsession",
             ],
         )
         self.assertEqual(len(catalog["dates"]), 4)
@@ -91,12 +91,12 @@ class JsonStoreTests(unittest.TestCase):
         quoted_booking_fee = copy.deepcopy(original_catalog)
         quoted_booking_fee["booking_fee"] = "25"
         malformed_films = copy.deepcopy(original_catalog)
-        malformed_films["films"] = {"dune-echoes": original_catalog["films"][0]}
+        malformed_films["films"] = {"dune-part-three": original_catalog["films"][0]}
         quoted_tier_price = copy.deepcopy(original_catalog)
         quoted_tier_price["tiers"]["vip"]["price"] = "350"
 
         booking_payload = {
-            "filmId": "dune-echoes",
+            "filmId": "dune-part-three",
             "date": "Thu Dec 10",
             "time": "16:30",
             "tier": "vip",
@@ -148,7 +148,7 @@ class JsonStoreTests(unittest.TestCase):
                     response = self.client.get(
                         endpoint,
                         query_string={
-                            "filmId": "dune-echoes",
+                            "filmId": "dune-part-three",
                             "date": "Thu Dec 10",
                             "time": "16:30",
                             "tier": "vip",

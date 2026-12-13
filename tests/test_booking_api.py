@@ -24,7 +24,7 @@ class BookingApiTests(unittest.TestCase):
 
     def _payload(self):
         return {
-            "filmId": "dune-echoes",
+            "filmId": "dune-part-three",
             "date": "Thu Dec 10",
             "time": "16:30",
             "tier": "vip",
@@ -64,7 +64,7 @@ class BookingApiTests(unittest.TestCase):
             response.close()
 
         self.assertEqual(booking["total"], 655)
-        self.assertEqual(booking["title"], "Dune: Echoes")
+        self.assertEqual(booking["title"], "Dune: Part Three")
         self.assertEqual(booking["hall"], "Hall 2 (VIP)")
         self.assertEqual(booking["tierLabel"], "VIP")
         self.assertEqual(booking["discountLabel"], "Student (-20%)")
@@ -181,7 +181,7 @@ class BookingApiTests(unittest.TestCase):
         response = self.client.get(
             "/api/seat-availability",
             query_string={
-                "filmId": "dune-echoes",
+                "filmId": "dune-part-three",
                 "date": "Thu Dec 10",
                 "time": "19:30",
                 "tier": "vip",
@@ -199,7 +199,7 @@ class BookingApiTests(unittest.TestCase):
         response = self.client.get(
             "/api/seat-availability",
             query_string={
-                "filmId": "dune-echoes",
+                "filmId": "dune-part-three",
                 "date": "Thu Dec 10",
                 "time": "16:30",
                 "tier": "vip",
@@ -217,7 +217,7 @@ class BookingApiTests(unittest.TestCase):
         response = self.client.get(
             "/api/seat-availability",
             query_string={
-                "filmId": "velvet-noir",
+                "filmId": "avengers-doomsday",
                 "date": "Thu Dec 10",
                 "time": "20:00",
                 "tier": "vip",
@@ -232,7 +232,7 @@ class BookingApiTests(unittest.TestCase):
         for missing in ("filmId", "date", "time", "tier"):
             with self.subTest(missing=missing):
                 query = {
-                    "filmId": "dune-echoes",
+                    "filmId": "dune-part-three",
                     "date": "Thu Dec 10",
                     "time": "16:30",
                     "tier": "vip",
@@ -278,7 +278,7 @@ class BookingApiTests(unittest.TestCase):
         response = self.client.get(
             "/api/seat-availability",
             query_string={
-                "filmId": "dune-echoes",
+                "filmId": "dune-part-three",
                 "date": "Thu Dec 10",
                 "time": "16:30",
                 "tier": "vip",

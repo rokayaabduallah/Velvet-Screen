@@ -73,9 +73,9 @@ git restore data/bookings.json
 ```
 
 If this is not a Git checkout, restore `bookings.json` from your own backup
-instead. Restart the server after restoring it. The sample Dune: Echoes booking
-for Thu Dec 10 at 19:30 holds seats B3 and B4, which appears as unavailable in
-that screening.
+instead. Restart the server after restoring it. The sample Dune: Part Three
+booking for Thu Dec 10 at 19:30 holds seats B3 and B4, which appears as
+unavailable in that screening.
 
 ## Demo limitations
 

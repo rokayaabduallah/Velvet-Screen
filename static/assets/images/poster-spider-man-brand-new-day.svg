@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1e38"/>
+      <stop offset="1" stop-color="#05070c"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#000000" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.97"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+
+  <rect width="800" height="1200" fill="url(#bg)"/>
+
+  <circle cx="400" cy="410" r="275" fill="#e23b3b" opacity="0.13" filter="url(#soft)"/>
+  <g stroke="#ffffff" stroke-opacity="0.13" stroke-width="1.5">
+    <path d="M400 410 L60 80 M400 410 L740 80 M400 410 L20 470 M400 410 L780 470 M400 410 L95 820 M400 410 L705 820 M400 410 L400 45 M400 410 L400 875"/>
+    <circle cx="400" cy="410" r="125" fill="none"/>
+    <circle cx="400" cy="410" r="250" fill="none"/>
+  </g>
+  <g fill="#06101f">
+    <rect x="55" y="700" width="82" height="230"/>
+    <rect x="160" y="625" width="70" height="305"/>
+    <rect x="252" y="745" width="86" height="185"/>
+    <rect x="462" y="700" width="75" height="230"/>
+    <rect x="560" y="640" width="90" height="290"/>
+    <rect x="672" y="720" width="72" height="210"/>
+  </g>
+  <path d="M470 240 L505 320" stroke="#ef5b5b" stroke-width="4" opacity="0.8"/>
+  <g fill="#e23b3b">
+    <circle cx="505" cy="345" r="20"/>
+    <path d="M492 365 Q505 350 518 365 L540 455 L512 490 L485 430 Z"/>
+    <path d="M492 390 L455 435 L470 448 L505 410 Z"/>
+    <path d="M518 390 L555 425 L543 440 L512 410 Z"/>
+  </g>
+  <g fill="#ef5b5b" opacity="0.5">
+    <circle cx="120" cy="180" r="3"/><circle cx="690" cy="200" r="4"/><circle cx="740" cy="610" r="3"/>
+  </g>
+
+  <rect width="800" height="1200" fill="url(#fade)"/>
+  <rect width="800" height="1200" filter="url(#grain)" opacity="0.055"/>
+
+  <text x="400" y="78" text-anchor="middle" fill="#ffffff" opacity="0.62"
+        font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="7">VELVET SCREEN</text>
+
+  <rect x="330" y="872" width="140" height="2" fill="#ef5b5b" opacity="0.8"/>
+  <text x="400" y="925" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="bold" letter-spacing="2">SPIDER-MAN:</text>
+<text x="400" y="1002" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="bold" letter-spacing="2">BRAND NEW DAY</text>
+  <text x="400" y="1060" text-anchor="middle" fill="#ef5b5b"
+        font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="5">A NEW BEGINNING</text>
+  <text x="400" y="1102" text-anchor="middle" fill="#ffffff" opacity="0.62"
+        font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="2">A FILM BY DESTIN DANIEL CRETTON</text>
+  <text x="400" y="1146" text-anchor="middle" fill="#ffffff" opacity="0.42"
+        font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="4">NOW SHOWING · 35MM · HALL 1</text>
+
+  <rect x="28" y="28" width="744" height="1144" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+</svg>

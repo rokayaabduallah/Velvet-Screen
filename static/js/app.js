@@ -86,7 +86,7 @@
     dateIndex: 0,
     format: "ALL",
     query: "",
-    filmId: "dune-echoes",
+    filmId: "dune-part-three",
     showtime: "19:30",
     tier: "vip",
     seats: [],
@@ -143,7 +143,7 @@
     state.glassesPrice = Number(catalog.glasses_price) || 0;
     state.bookings = Array.isArray(results[1].bookings) ? results[1].bookings : [];
 
-    var preferred = getFilm("dune-echoes");
+    var preferred = getFilm("dune-part-three");
     state.filmId = preferred.id;
     state.showtime =
       preferred.times.indexOf("19:30") !== -1 ? "19:30" : preferred.times[0];
@@ -1193,11 +1193,11 @@
     });
 
     /* Hero */
-    $("#hero-explore").addEventListener("click", function () { openModal(getFilm("dune-echoes")); });
-    $("#hero-card-open").addEventListener("click", function () { openModal(getFilm("dune-echoes")); });
+    $("#hero-explore").addEventListener("click", function () { openModal(getFilm("dune-part-three")); });
+    $("#hero-card-open").addEventListener("click", function () { openModal(getFilm("dune-part-three")); });
     $("#hero-quick-seats").addEventListener("click", function (event) {
       event.preventDefault();
-      beginSeatSelection("dune-echoes", "19:30");
+      beginSeatSelection("dune-part-three", "19:30");
     });
     $("#mobile-schedule-cta").addEventListener("click", function () {
       if (!state.seats.length) {
