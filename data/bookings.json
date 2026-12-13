@@ -1,9 +1,9 @@
 [
   {
     "id": "VS-8492",
-    "filmId": "dune-echoes",
-    "title": "Dune: Echoes",
-    "poster": "/static/assets/images/poster-dune-echoes.jpeg",
+    "filmId": "dune-part-three",
+    "title": "Dune: Part Three",
+    "poster": "/static/assets/images/poster-dune-part-three.jpeg",
     "format": "IMAX",
     "date": "Thu Dec 10",
     "dateShort": "THU DEC 10",
@@ -25,9 +25,9 @@
   },
   {
     "id": "VS-8310",
-    "filmId": "velvet-noir",
-    "title": "Velvet Noir",
-    "poster": "/static/assets/images/poster-velvet-noir.jpg",
+    "filmId": "avengers-doomsday",
+    "title": "Avengers: Doomsday",
+    "poster": "/static/assets/images/poster-avengers-doomsday.jpeg",
     "format": "35MM",
     "date": "Sat Dec 12",
     "dateShort": "SAT DEC 12",
@@ -49,9 +49,9 @@
   },
   {
     "id": "VS-8104",
-    "filmId": "solaris",
-    "title": "Solaris: Restored",
-    "poster": "/static/assets/images/poster-solaris.jpg",
+    "filmId": "the-odyssey",
+    "title": "The Odyssey",
+    "poster": "/static/assets/images/poster-the-odyssey.jpg",
     "format": "IMAX",
     "date": "Dec 04",
     "dateShort": "DEC 04",
